@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { FaChevronDown } from 'react-icons/fa';
 import { PORTFOLIO_CATEGORIES, PORTFOLIO_PROJECTS } from '@/src/constants/portfolio';
 import { PortfolioProject, PortfolioCategory } from '@/src/types';
 import PortfolioLightbox from '@/src/components/ui/PortfolioLightbox';
@@ -131,10 +132,34 @@ export default function Portfolio() {
       aria-label="Portfolio Gallery"
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16 relative z-10">
-        {/* Category Filter Bar */}
+        {/* Mobile: Sleek "Choose Category" Options Selector */}
+        <div className="sm:hidden w-full max-w-xs mx-auto mb-8 px-2">
+          <label htmlFor="portfolio-category-select" className="block text-[10px] tracking-[0.25em] text-[#B8860B] uppercase font-sans font-semibold mb-2 text-center">
+            CHOOSE CATEGORY
+          </label>
+          <div className="relative flex items-center">
+            <select
+              id="portfolio-category-select"
+              value={activeCategory}
+              onChange={(e) => handleCategoryChange(e.target.value)}
+              className="w-full appearance-none bg-white text-[#111111] border-2 border-[#111111]/20 focus:border-[#B8860B] rounded-2xl py-3 pl-4 pr-10 text-xs font-sans tracking-[0.12em] uppercase font-semibold shadow-sm focus:outline-none cursor-pointer text-left"
+            >
+              {PORTFOLIO_CATEGORIES.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+            </select>
+            <div className="absolute right-4 pointer-events-none text-[#B8860B]">
+              <FaChevronDown size={12} />
+            </div>
+          </div>
+        </div>
+
+        {/* Desktop Category Filter Bar */}
         <div
           ref={filterRef}
-          className="flex flex-wrap items-center justify-center gap-3 md:gap-4 mb-12 lg:mb-16"
+          className="hidden sm:flex flex-wrap items-center justify-center gap-3 md:gap-4 mb-12 lg:mb-16"
         >
           {PORTFOLIO_CATEGORIES.map((cat) => {
             const isActive = activeCategory === cat;
@@ -155,21 +180,21 @@ export default function Portfolio() {
           })}
         </div>
 
-        {/* Editorial Masonry Gallery Grid matching image2.png */}
+        {/* Editorial Masonry Gallery Grid — 2 photos per row on mobile */}
         <div
           ref={gridRef}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10 items-start"
+          className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 md:gap-10 items-start"
         >
           {visibleProjects.map((project, index) => {
             // Editorial staggered aspect ratio heights matching reference image
             const heightClasses =
               project.aspectRatio === 'tall'
-                ? 'h-[520px] sm:h-[600px]'
+                ? 'h-[280px] sm:h-[600px]'
                 : project.aspectRatio === 'wide'
-                ? 'h-[320px] sm:h-[380px]'
+                ? 'h-[190px] sm:h-[380px]'
                 : project.aspectRatio === 'square'
-                ? 'h-[400px] sm:h-[450px]'
-                : 'h-[450px] sm:h-[500px]';
+                ? 'h-[230px] sm:h-[450px]'
+                : 'h-[250px] sm:h-[500px]';
 
             return (
               <div

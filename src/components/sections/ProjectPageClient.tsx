@@ -177,7 +177,7 @@ export default function ProjectPageClient({ project, prevProject, nextProject }:
         <h2 className="heading-md mb-12">
           Project <span className="text-accent">Gallery</span>
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-2 gap-3 sm:gap-6">
           {project.images.map((image, index) => (
             <div
               key={index}
@@ -189,7 +189,7 @@ export default function ProjectPageClient({ project, prevProject, nextProject }:
                 alt={`${project.title} - Image ${index + 1}`}
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-110"
-                sizes="(max-width: 768px) 100vw, 50vw"
+                sizes="(max-width: 768px) 50vw, 50vw"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-500 flex items-center justify-center">

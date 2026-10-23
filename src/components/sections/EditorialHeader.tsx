@@ -9,7 +9,6 @@ const NAV_LINKS = [
   { label: 'HOME', href: '/' },
   { label: 'OUR WORK', href: '/our-work' },
   { label: 'STUDIO SPACE', href: '/studio-space' },
-  { label: 'SHOOTS', href: '/shoots' },
   { label: 'ABOUT', href: '/about' },
   { label: 'CONTACT', href: '/contact' },
 ];
@@ -59,8 +58,7 @@ export default function EditorialHeader({ darkMode = false }: { darkMode?: boole
               const isActive =
                 link.href === '/'
                   ? pathname === '/'
-                  : pathname?.startsWith(link.href) ||
-                    (link.href === '/shoots' && pathname?.startsWith('/shoot'));
+                  : pathname?.startsWith(link.href);
 
               return (
                 <Link

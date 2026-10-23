@@ -18,61 +18,14 @@ import {
 import LoadingScreen from '@/src/components/sections/LoadingScreen';
 import EditorialHeader from '@/src/components/sections/EditorialHeader';
 import DifferentBannerSection from '@/src/components/sections/DifferentBannerSection';
+import CinematicSlideshow from '@/src/components/sections/CinematicSlideshow';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const SHOOT_CATEGORIES = [
-  {
-    id: 'wedding',
-    number: '01',
-    title: 'WEDDING',
-    tagline: 'Your story. Your day. Your forever.',
-    tags: ['Wedding Photography', 'Candid', 'Cinematic', 'Traditional', 'Highlights'],
-    image: '/images/portfolio/wedding-1.png',
-  },
-  {
-    id: 'pre-wedding',
-    number: '02',
-    title: 'PRE-WEDDING',
-    tagline: 'Two people. One story.',
-    tags: ['Couple Shoots', 'Outdoor Concepts', 'Cinematic Love Stories', 'Save-the-Date'],
-    image: '/images/portfolio/prewedding.png',
-  },
-  {
-    id: 'baby-newborn',
-    number: '03',
-    title: 'BABY & NEWBORN',
-    tagline: 'Little moments. Lifetime memories.',
-    tags: ['Newborn', 'Baby Portraits', '1st Birthday Cake Smash', 'Milestone Shoots'],
-    image: '/images/portfolio/baby.png',
-  },
-  {
-    id: 'model-fashion',
-    number: '04',
-    title: 'MODEL / FASHION',
-    tagline: 'Your look. Our lens.',
-    tags: ['Fashion Portraits', 'Model Portfolios', 'Editorial Brand Shoots', 'Lookbooks'],
-    image: '/images/portfolio/fashion.png',
-  },
-  {
-    id: 'events-celebrations',
-    number: '05',
-    title: 'EVENTS & CELEBRATIONS',
-    tagline: 'Celebrate it. Remember it.',
-    tags: ['Birthdays', 'Engagements', 'Anniversaries', 'Private Parties', 'Galas'],
-    image: '/images/portfolio/event.png',
-  },
-  {
-    id: 'commercial-brand',
-    number: '06',
-    title: 'COMMERCIAL / BRAND',
-    tagline: 'Make your brand impossible to ignore.',
-    tags: ['Product Photography', 'Brand Campaigns', 'Social Media Visuals', 'Corporate Films'],
-    image: '/images/portfolio/commercial.png',
-  },
-];
+
+
 
 const TESTIMONIALS = [
   {
@@ -368,45 +321,191 @@ export default function HomeClient() {
         </section>
 
         {/* ========================================================
-            SECTION 2: SHOOTS / OUR ARCHIVES (Whole Website on Home)
-            White Background, Crisp Black Headings, All Uploaded Details
+            CINEMATIC FULLSCREEN PHOTO SLIDESHOW
+            No text — pure visual storytelling, left-to-right Ken Burns pan
             ======================================================== */}
-        <section id="shoots" className="relative py-28 sm:py-36 px-6 sm:px-12 border-b border-black/10 bg-[#FAFAFA]">
+        <CinematicSlideshow />
+        {/* ========================================================
+            SECTION 2: OUR WORK — Featured Couples Preview
+            ======================================================== */}
+        <section id="our-work" className="relative py-28 sm:py-36 px-6 sm:px-12 border-b border-black/10 bg-[#FAFAFA]">
           <div className="max-w-[1400px] mx-auto">
             {/* Section Header */}
             <div className="text-center max-w-3xl mx-auto mb-20 reveal-item">
               <span className="text-[10px] tracking-[0.45em] text-[#B8860B] uppercase font-sans font-medium block mb-4">
-                THE ARCHIVES • DISCIPLINES
+                PORTFOLIO • FEATURED STORIES
               </span>
               <h2 className="font-serif text-3xl sm:text-5xl font-light text-[#111111] tracking-[0.06em] uppercase">
-                Curated Stories &amp; Shoots
+                Our Work
               </h2>
               <div className="w-16 h-[1px] bg-[#B8860B] mx-auto my-6" />
               <p className="text-sm sm:text-base text-[#555555] font-light leading-relaxed">
-                From sacred royal rituals to candid laughter, every collection is photographed with intention,
-                fashion sensibility, and timeless elegance.
+                Explore our signature visual stories — timeless heirloom couples captured with editorial poise,
+                alongside cinematic 4K films and vertical reels.
               </p>
             </div>
 
-            {/* Shoots Grid of 6 Categories */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {SHOOT_CATEGORIES.map((shoot) => (
-                <div
-                  key={shoot.id}
-                  className="reveal-item group rounded-2xl overflow-hidden bg-white border border-black/10 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col justify-between"
+            {/* Featured Couples Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {[
+                {
+                  id: 'dharan-sree',
+                  names: 'Dharan & Sree',
+                  tagline: 'A Sacred Kongu & Madhwa Heritage Celebration',
+                  location: 'Coimbatore, Tamil Nadu',
+                  date: 'November 2025',
+                  image: '/images/couples/dharan-sree-1.jpg',
+                  photoCount: 6,
+                },
+                {
+                  id: 'arun-divya',
+                  names: 'Arun & Divya',
+                  tagline: 'Coastal Sunset Romance & Sacred Mangalyam',
+                  location: 'Mahabalipuram',
+                  date: 'January 2026',
+                  image: '/images/couples/arun-divya-1.jpg',
+                  photoCount: 6,
+                },
+                {
+                  id: 'vikram-meera',
+                  names: 'Vikram & Meera',
+                  tagline: 'Palace Heritage Grandeur & High-Energy Sangeet',
+                  location: 'Bangalore',
+                  date: 'December 2025',
+                  image: '/images/couples/vikram-meera-1.jpg',
+                  photoCount: 6,
+                },
+              ].map((couple, idx) => (
+                <Link
+                  key={couple.id}
+                  href={`/our-work?couple=${couple.id}`}
+                  className="group relative rounded-2xl overflow-hidden bg-white border border-black/10 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5 flex flex-col justify-between"
                 >
-                  {/* Category Image */}
+                  {/* Image */}
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-gray-100">
                     <Image
-                      src={shoot.image}
-                      alt={shoot.title}
+                      src={couple.image}
+                      alt={couple.names}
                       fill
                       className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       quality={90}
                     />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
                     <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] tracking-[0.2em] font-medium text-[#111111]">
-                      {shoot.number}
+                      COUPLE 0{idx + 1}
+                    </div>
+                    <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full text-[10px] tracking-[0.18em] font-sans font-bold text-[#111111] shadow-sm">
+                      {couple.photoCount} PHOTOS
+                    </div>
+                  </div>
+
+                  {/* Card Content */}
+                  <div className="p-8 flex flex-col flex-1 justify-between">
+                    <div>
+                      <div className="flex items-center gap-2 text-[10px] tracking-[0.25em] text-[#B8860B] uppercase font-sans font-semibold mb-2">
+                        <span>{couple.location}</span>
+                        <span>•</span>
+                        <span>{couple.date}</span>
+                      </div>
+                      <h3 className="font-serif text-xl sm:text-2xl text-[#111111] tracking-[0.1em] uppercase font-medium mb-2 group-hover:text-[#B8860B] transition-colors">
+                        {couple.names}
+                      </h3>
+                      <p className="font-serif italic text-xs sm:text-sm text-[#666666]">
+                        {couple.tagline}
+                      </p>
+                    </div>
+
+                    <div className="pt-6 mt-6 border-t border-black/5 flex items-center justify-between">
+                      <span className="text-[11px] font-sans tracking-[0.2em] uppercase font-semibold text-[#111111] group-hover:text-[#B8860B] transition-colors flex items-center gap-2">
+                        EXPLORE PHOTOS
+                        <FaArrowRight size={10} className="group-hover:translate-x-1 transition-transform" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+            {/* View All Work CTA */}
+            <div className="text-center mt-16 reveal-item">
+              <Link
+                href="/our-work"
+                className="inline-flex items-center gap-3 px-10 py-4 rounded-full bg-[#111111] hover:bg-[#B8860B] text-white text-xs font-sans tracking-[0.25em] uppercase font-semibold transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+              >
+                <span>View All Our Work</span>
+                <FaArrowRight size={11} />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ========================================================
+            SECTION 2B: STUDIO SPACE — Our Premium Studio
+            ======================================================== */}
+        <section id="studio-space" className="relative py-28 sm:py-36 px-6 sm:px-12 border-b border-black/10 bg-white">
+          <div className="max-w-[1400px] mx-auto">
+            {/* Section Header */}
+            <div className="text-center max-w-3xl mx-auto mb-20 reveal-item">
+              <span className="text-[10px] tracking-[0.45em] text-[#B8860B] uppercase font-sans font-medium block mb-4">
+                PREMIUM STUDIO • COIMBATORE
+              </span>
+              <h2 className="font-serif text-3xl sm:text-5xl font-light text-[#111111] tracking-[0.06em] uppercase">
+                Studio Space
+              </h2>
+              <div className="w-16 h-[1px] bg-[#B8860B] mx-auto my-6" />
+              <p className="text-sm sm:text-base text-[#555555] font-light leading-relaxed">
+                A world-class creative studio engineered for Model Shoots, Baby Shoots,
+                and Commercial Brand Shoots — featuring professional lighting, curated sets, and premium amenities.
+              </p>
+            </div>
+
+            {/* Studio Categories Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {[
+                {
+                  id: 'model',
+                  number: '01',
+                  title: 'MODEL SHOOT',
+                  tagline: 'High-Fashion Portfolios & Editorial Lookbooks',
+                  image: '/images/studio/model-1.jpg',
+                  tags: ['Fashion Portraits', 'Agency Tests', 'Editorial', 'Lookbooks'],
+                },
+                {
+                  id: 'baby',
+                  number: '02',
+                  title: 'BABY & NEWBORN',
+                  tagline: 'Dreamy Milestone & Newborn Sessions',
+                  image: '/images/studio/baby-1.jpg',
+                  tags: ['Newborn', 'Cake Smash', 'Milestone', 'Family Portraits'],
+                },
+                {
+                  id: 'commercial',
+                  number: '03',
+                  title: 'COMMERCIAL / BRAND',
+                  tagline: 'Product Photography & Brand Campaigns',
+                  image: '/images/studio/commercial-1.jpg',
+                  tags: ['Product Shoots', 'E-Commerce', 'Social Media', 'Brand Films'],
+                },
+              ].map((studio) => (
+                <Link
+                  key={studio.id}
+                  href="/studio-space"
+                  className="group rounded-2xl overflow-hidden bg-[#FAFAFA] border border-black/10 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5 flex flex-col justify-between"
+                >
+                  {/* Image */}
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-gray-100">
+                    <Image
+                      src={studio.image}
+                      alt={studio.title}
+                      fill
+                      className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      quality={90}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-50 group-hover:opacity-30 transition-opacity" />
+                    <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] tracking-[0.2em] font-medium text-[#111111]">
+                      {studio.number}
                     </div>
                   </div>
 
@@ -414,13 +513,13 @@ export default function HomeClient() {
                   <div className="p-8 flex flex-col flex-1 justify-between">
                     <div>
                       <h3 className="font-serif text-xl sm:text-2xl text-[#111111] tracking-[0.1em] uppercase font-medium mb-2 group-hover:text-[#B8860B] transition-colors">
-                        {shoot.title}
+                        {studio.title}
                       </h3>
                       <p className="text-xs sm:text-sm text-[#B8860B] font-medium tracking-[0.08em] uppercase mb-4">
-                        {shoot.tagline}
+                        {studio.tagline}
                       </p>
                       <div className="flex flex-wrap gap-2 pt-2 border-t border-black/5">
-                        {shoot.tags.map((tag, i) => (
+                        {studio.tags.map((tag, i) => (
                           <span
                             key={i}
                             className="text-[10px] text-[#555555] bg-black/[0.03] px-2.5 py-1 rounded-md"
@@ -432,19 +531,25 @@ export default function HomeClient() {
                     </div>
 
                     <div className="pt-6 mt-6 border-t border-black/5 flex items-center justify-between">
-                      <a
-                        href={`https://wa.me/919894738911?text=${encodeURIComponent(`Hi Gokulraj Pictures! I am interested in booking a ${shoot.title} shoot.`)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[11px] font-sans tracking-[0.2em] uppercase font-semibold text-[#111111] group-hover:text-[#B8860B] flex items-center gap-2 transition-colors"
-                      >
-                        <span>BOOK THIS SHOOT</span>
+                      <span className="text-[11px] font-sans tracking-[0.2em] uppercase font-semibold text-[#111111] group-hover:text-[#B8860B] transition-colors flex items-center gap-2">
+                        EXPLORE STUDIO
                         <FaArrowRight size={10} className="group-hover:translate-x-1 transition-transform" />
-                      </a>
+                      </span>
                     </div>
                   </div>
-                </div>
+                </Link>
               ))}
+            </div>
+
+            {/* View Studio CTA */}
+            <div className="text-center mt-16 reveal-item">
+              <Link
+                href="/studio-space"
+                className="inline-flex items-center gap-3 px-10 py-4 rounded-full border-2 border-[#111111] hover:bg-[#111111] hover:text-white text-[#111111] text-xs font-sans tracking-[0.25em] uppercase font-semibold transition-all duration-300 shadow-sm hover:shadow-lg hover:-translate-y-0.5"
+              >
+                <span>Explore Our Studio</span>
+                <FaArrowRight size={11} />
+              </Link>
             </div>
           </div>
         </section>
@@ -545,14 +650,7 @@ export default function HomeClient() {
                       Home
                     </Link>
                   </li>
-                  <li>
-                    <Link
-                      href="/shoots"
-                      className="hover:text-black transition-colors cursor-pointer"
-                    >
-                      Shoots &amp; Archives
-                    </Link>
-                  </li>
+
                   <li>
                     <Link
                       href="/about"

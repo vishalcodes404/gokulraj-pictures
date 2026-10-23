@@ -17,6 +17,7 @@ import {
   FaExpand,
   FaVolumeUp,
   FaVolumeMute,
+  FaChevronDown,
 } from 'react-icons/fa';
 
 // Couple Photos and Metadata
@@ -395,8 +396,52 @@ export default function OurWork() {
           alongside cinematic 4K films and vertical reels.
         </p>
 
-        {/* Top Category Tabs Switcher */}
-        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-10">
+        {/* Mobile: Sleek "Choose Category" Options Selector */}
+        <div className="sm:hidden w-full max-w-sm mx-auto mt-8 px-4">
+          <label htmlFor="ourwork-category-select" className="block text-[10px] tracking-[0.25em] text-[#B8860B] uppercase font-sans font-semibold mb-2 text-center">
+            CHOOSE CATEGORY
+          </label>
+          <div className="relative flex items-center">
+            <select
+              id="ourwork-category-select"
+              value={selectedCouple ? `couple:${selectedCouple.id}` : activeTab}
+              onChange={(e) => {
+                const val = e.target.value;
+                if (val === 'couples') {
+                  setActiveTab('couples');
+                  setSelectedCouple(null);
+                } else if (val === 'films') {
+                  setActiveTab('films');
+                  setSelectedCouple(null);
+                } else if (val.startsWith('couple:')) {
+                  const cId = val.replace('couple:', '');
+                  const c = COUPLES_DATA.find((item) => item.id === cId);
+                  if (c) {
+                    setActiveTab('couples');
+                    setSelectedCouple(c);
+                  }
+                } else {
+                  setActiveTab('all');
+                  setSelectedCouple(null);
+                }
+              }}
+              className="w-full appearance-none bg-white text-[#111111] border-2 border-[#111111]/20 focus:border-[#B8860B] rounded-2xl py-3.5 pl-5 pr-11 text-xs font-sans tracking-[0.12em] uppercase font-semibold shadow-sm focus:outline-none transition-all cursor-pointer text-left"
+            >
+              <option value="all">✦ ALL WORK (SHOW ALL)</option>
+              <option value="couples">01 • OUR COUPLES (ALL 3)</option>
+              <option value="couple:dharan-sree">&nbsp;&nbsp;&nbsp;↳ Dharan &amp; Sree (Kongu &amp; Madhwa)</option>
+              <option value="couple:arun-divya">&nbsp;&nbsp;&nbsp;↳ Arun &amp; Divya (Ooty Highlands)</option>
+              <option value="couple:vikram-meera">&nbsp;&nbsp;&nbsp;↳ Vikram &amp; Meera (Chettinad Palace)</option>
+              <option value="films">02 • CINEMATIC FILMS &amp; REELS</option>
+            </select>
+            <div className="absolute right-4 pointer-events-none text-[#B8860B]">
+              <FaChevronDown size={13} />
+            </div>
+          </div>
+        </div>
+
+        {/* Desktop: Top Category Tabs Switcher */}
+        <div className="hidden sm:flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-10">
           <button
             onClick={() => {
               setActiveTab('all');
@@ -521,7 +566,8 @@ export default function OurWork() {
                 </div>
 
                 {/* Internal Ceremony Filter Tabs */}
-                <div className="flex flex-wrap items-center gap-2 pt-6 mt-6 border-t border-black/10">
+                {/* Desktop: Ceremony Filter Tabs */}
+                <div className="hidden sm:flex flex-wrap items-center gap-2 pt-6 mt-6 border-t border-black/10">
                   <span className="text-xs font-sans tracking-[0.2em] uppercase text-[#777777] mr-2">
                     Ceremonies:
                   </span>
@@ -539,41 +585,66 @@ export default function OurWork() {
                     </button>
                   ))}
                 </div>
+
+                {/* Mobile: Choose Ceremony Dropdown */}
+                <div className="sm:hidden pt-4 mt-4 border-t border-black/10">
+                  <label htmlFor="ceremony-select" className="block text-[10px] tracking-[0.2em] text-[#B8860B] uppercase font-sans font-semibold mb-1.5">
+                    Filter by Ceremony:
+                  </label>
+                  <div className="relative flex items-center">
+                    <select
+                      id="ceremony-select"
+                      value={coupleCeremonyFilter}
+                      onChange={(e) => setCoupleCeremonyFilter(e.target.value)}
+                      className="w-full appearance-none bg-white text-[#111111] border border-black/15 focus:border-[#B8860B] rounded-xl py-2.5 pl-3.5 pr-9 text-xs font-sans tracking-[0.1em] uppercase font-medium shadow-sm focus:outline-none cursor-pointer"
+                    >
+                      {selectedCouple.ceremonies.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.label}
+                        </option>
+                      ))}
+                    </select>
+                    <div className="absolute right-3 pointer-events-none text-[#B8860B]">
+                      <FaChevronDown size={11} />
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              {/* Photo Gallery Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Photo Gallery Grid — 2 photos per row on mobile */}
+              <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
                 {currentPhotos.map((photo, idx) => (
                   <div
                     key={idx}
                     onClick={() => setLightboxIndex(idx)}
-                    className="group relative rounded-2xl overflow-hidden bg-black border border-black/10 shadow-sm hover:shadow-2xl transition-all duration-500 cursor-pointer min-h-[360px] flex flex-col justify-end"
+                    className="group relative rounded-xl sm:rounded-2xl overflow-hidden bg-black border border-black/10 shadow-sm hover:shadow-2xl transition-all duration-500 cursor-pointer min-h-[200px] sm:min-h-[360px] flex flex-col justify-end"
                   >
                     <Image
                       src={photo.url}
                       alt={photo.caption}
                       fill
                       className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      sizes="(max-width: 640px) 50vw, (max-width: 1200px) 50vw, 33vw"
                     />
 
                     {/* Gradient overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
 
                     {/* Top Right Zoom Icon */}
-                    <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 backdrop-blur-md text-white border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <FaExpand size={12} />
+                    <div className="absolute top-2.5 sm:top-4 right-2.5 sm:right-4 w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-black/60 backdrop-blur-md text-white border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <FaExpand size={10} className="sm:hidden" />
+                      <FaExpand size={12} className="hidden sm:block" />
                     </div>
 
                     {/* Bottom Caption */}
-                    <div className="relative z-10 p-5 text-white">
-                      <span className="text-[10px] tracking-[0.25em] text-[#FFBA00] uppercase font-sans font-semibold block mb-1">
+                    <div className="relative z-10 p-2.5 sm:p-5 text-white">
+                      <span className="text-[8px] sm:text-[10px] tracking-[0.2em] sm:tracking-[0.25em] text-[#FFBA00] uppercase font-sans font-semibold block mb-0.5 sm:mb-1">
                         PHOTO 0{idx + 1} • {photo.ceremony.toUpperCase()}
                       </span>
-                      <p className="font-serif text-sm sm:text-base font-light leading-snug text-white/95">
+                      <p className="font-serif text-xs sm:text-base font-light leading-tight sm:leading-snug text-white/95 line-clamp-2 sm:line-clamp-none">
                         {photo.caption}
                       </p>
-                      <span className="text-[11px] font-sans tracking-[0.18em] text-white/70 uppercase font-light inline-flex items-center gap-1.5 mt-2 group-hover:text-[#FFBA00] transition-colors">
+                      <span className="hidden sm:inline-flex text-[11px] font-sans tracking-[0.18em] text-white/70 uppercase font-light items-center gap-1.5 mt-2 group-hover:text-[#FFBA00] transition-colors">
                         <span>Tap to view in full screen</span>
                         <FaArrowRight size={9} />
                       </span>
