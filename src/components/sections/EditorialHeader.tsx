@@ -7,6 +7,8 @@ import { FaInstagram, FaWhatsapp, FaTh, FaTimes } from 'react-icons/fa';
 
 const NAV_LINKS = [
   { label: 'HOME', href: '/' },
+  { label: 'OUR WORK', href: '/our-work' },
+  { label: 'STUDIO SPACE', href: '/studio-space' },
   { label: 'SHOOTS', href: '/shoots' },
   { label: 'ABOUT', href: '/about' },
   { label: 'CONTACT', href: '/contact' },
@@ -27,7 +29,7 @@ export default function EditorialHeader({ darkMode = false }: { darkMode?: boole
           {/* Brand Logo & Name (Top Left) */}
           <Link
             href="/"
-            className="flex items-center gap-3 group text-left cursor-pointer"
+            className="flex items-center gap-3 group text-left cursor-pointer shrink-0"
             aria-label="Gokulraj Pictures"
           >
             <div className="w-8 h-8 rounded-full overflow-hidden border border-[#FFBA00]/60 shadow-[0_0_15px_rgba(255,186,0,0.4)] bg-[#FFBA00] flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
@@ -49,7 +51,7 @@ export default function EditorialHeader({ darkMode = false }: { darkMode?: boole
 
           {/* Desktop Nav Links (Center) — Active item with gold underline */}
           <nav
-            className="hidden md:flex items-center gap-10 lg:gap-14 text-[11px] font-sans tracking-[0.28em] text-[#111111]/80"
+            className="hidden md:flex items-center gap-5 lg:gap-7 xl:gap-9 text-[10px] lg:text-[11px] font-sans tracking-[0.22em] lg:tracking-[0.26em] text-[#111111]/80"
             role="navigation"
             aria-label="Main Navigation"
           >
@@ -64,7 +66,7 @@ export default function EditorialHeader({ darkMode = false }: { darkMode?: boole
                 <Link
                   key={link.label}
                   href={link.href}
-                  className={`relative py-1 transition-colors cursor-pointer ${
+                  className={`relative py-1 transition-colors cursor-pointer whitespace-nowrap ${
                     isActive
                       ? 'text-[#111111] font-semibold'
                       : 'text-[#111111]/70 hover:text-[#B8860B]'
@@ -80,7 +82,7 @@ export default function EditorialHeader({ darkMode = false }: { darkMode?: boole
           </nav>
 
           {/* Top Right Actions (WhatsApp, Instagram, 9-Dots Grid Menu) */}
-          <div className="flex items-center gap-4 sm:gap-6 text-[#111111]/85">
+          <div className="flex items-center gap-4 sm:gap-6 text-[#111111]/85 shrink-0">
             <a
               href="https://wa.me/919894738911"
               target="_blank"
@@ -137,13 +139,13 @@ export default function EditorialHeader({ darkMode = false }: { darkMode?: boole
           </div>
 
           {/* Drawer Nav Links */}
-          <nav className="flex flex-col items-center justify-center gap-8 text-center my-auto">
+          <nav className="flex flex-col items-center justify-center gap-6 sm:gap-7 text-center my-auto">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
                 onClick={() => setIsDrawerOpen(false)}
-                className="font-serif text-2xl sm:text-4xl tracking-[0.25em] uppercase text-[#111111] hover:text-[#B8860B] transition-colors cursor-pointer"
+                className="font-serif text-xl sm:text-3xl tracking-[0.22em] uppercase text-[#111111] hover:text-[#B8860B] transition-colors cursor-pointer"
               >
                 {link.label}
               </Link>

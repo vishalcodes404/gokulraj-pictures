@@ -6,6 +6,8 @@ import MobileMenu from './MobileMenu';
 
 export const EDITORIAL_NAV_LINKS = [
   { label: 'HOME', href: '/#hero' },
+  { label: 'OUR WORK', href: '/our-work' },
+  { label: 'STUDIO SPACE', href: '/studio-space' },
   { label: 'SHOOTS', href: '/#shoots' },
   { label: 'ABOUT', href: '/#about' },
   { label: 'CONTACT', href: '/#contact' },
