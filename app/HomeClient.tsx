@@ -24,6 +24,9 @@ if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
+// Track whether the intro loading screen has already been shown in this session
+let hasShownIntro = false;
+
 
 
 
@@ -49,8 +52,24 @@ const TESTIMONIALS = [
 ];
 
 export default function HomeClient() {
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(() => !hasShownIntro);
   const [soundOn, setSoundOn] = useState(false);
+
+  // Skip loading screen if already shown in this browser session (e.g. after reload)
+  useEffect(() => {
+    if (typeof window !== 'undefined' && sessionStorage.getItem('gp_intro_shown') === '1') {
+      hasShownIntro = true;
+      setIsLoading(false);
+    }
+  }, []);
+
+  const handleLoadingComplete = () => {
+    hasShownIntro = true;
+    if (typeof window !== 'undefined') {
+      sessionStorage.setItem('gp_intro_shown', '1');
+    }
+    setIsLoading(false);
+  };
 
   // Hero Background Video Ref
   const heroVideoRef = useRef<HTMLVideoElement>(null);
@@ -140,8 +159,8 @@ export default function HomeClient() {
 
   return (
     <>
-      {/* 1. Yellow Glowing Logo Loading Screen (5 seconds duration) */}
-      {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
+      {/* 1. Yellow Glowing Logo Loading Screen (5 seconds duration, shown once per session) */}
+      {isLoading && <LoadingScreen onComplete={handleLoadingComplete} />}
 
       {/* Luxury Editorial Header (Consistent across all pages) */}
       <EditorialHeader />
@@ -159,7 +178,7 @@ export default function HomeClient() {
           <div className="absolute inset-0 z-0 overflow-hidden">
             <video
               ref={heroVideoRef}
-              src="/videos/demo-film.mp4"
+              src="/videos/hari-and-nithya.mp4"
               poster="/images/hero/hero-bg.png"
               autoPlay
               loop
