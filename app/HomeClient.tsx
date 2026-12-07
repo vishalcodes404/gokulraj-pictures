@@ -164,9 +164,8 @@ export default function HomeClient() {
               className="w-full h-full object-cover object-center scale-[1.02]"
             />
 
-            {/* Cinematic Vignette Gradients for Video Contrast */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/20 to-black/90 pointer-events-none" />
-            <div className="absolute inset-0 bg-radial-gradient from-transparent via-black/20 to-black/60 pointer-events-none" />
+            {/* Subtle Vignette Gradients for Text Legibility */}
+            <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/45 pointer-events-none" />
           </div>
 
           {/* Spacer for Fixed Header */}
@@ -176,8 +175,18 @@ export default function HomeClient() {
           <div className="relative z-10 px-6 sm:px-12 pb-8 sm:pb-12 max-w-[1500px] w-full mx-auto flex flex-col md:flex-row md:items-end justify-between gap-8">
             {/* Bottom Left — Brand Identity & Audio Toggle */}
             <div className="flex flex-col items-start gap-4">
-              <div>
-                <h1 className="pictures-hero-brand font-serif text-3xl sm:text-5xl lg:text-6xl tracking-[0.2em] sm:tracking-[0.25em] text-white uppercase font-light leading-tight drop-shadow-md">
+              <div className="pictures-hero-brand flex items-center gap-4 sm:gap-5">
+                <div className="relative w-11 h-11 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-full overflow-hidden border border-[#FFBA00]/60 shadow-[0_0_25px_rgba(255,186,0,0.45)] bg-[#FFBA00] shrink-0">
+                  <Image
+                    src="/images/logo.png"
+                    alt="Gokulraj Pictures Logo"
+                    fill
+                    className="object-cover"
+                    priority
+                    sizes="(max-width: 640px) 44px, (max-width: 1024px) 56px, 64px"
+                  />
+                </div>
+                <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl tracking-[0.2em] sm:tracking-[0.25em] text-white uppercase font-light leading-tight drop-shadow-md">
                   GOKULRAJ PICTURES
                 </h1>
               </div>
