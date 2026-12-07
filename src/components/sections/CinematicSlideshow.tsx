@@ -65,10 +65,6 @@ export default function CinematicSlideshow() {
       className="relative w-full py-12 sm:py-16 md:py-20 overflow-hidden bg-[#FAF8F5] border-y border-black/5 select-none"
       aria-label="Continuous Photo Showcase"
     >
-      {/* Subtle edge fades for smooth entry/exit */}
-      <div className="absolute top-0 bottom-0 left-0 w-16 sm:w-28 md:w-40 bg-gradient-to-r from-[#FAF8F5] via-[#FAF8F5]/80 to-transparent z-10 pointer-events-none" />
-      <div className="absolute top-0 bottom-0 right-0 w-16 sm:w-28 md:w-40 bg-gradient-to-l from-[#FAF8F5] via-[#FAF8F5]/80 to-transparent z-10 pointer-events-none" />
-
       {/* Marquee Track Container with hover pause */}
       <div className="group relative w-full overflow-hidden flex">
         <div className="marquee-track flex gap-3 sm:gap-4 md:gap-5 w-max group-hover:[animation-play-state:paused]">

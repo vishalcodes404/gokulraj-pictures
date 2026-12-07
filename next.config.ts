@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  compress: true,
   // Support high-resolution DSLR images (large file sizes)
   images: {
     // Allow large images to be optimized
@@ -8,8 +10,7 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     formats: ['image/avif', 'image/webp'],
     qualities: [75, 90, 95],
-    // Increase the limit for DSLR-quality source images (50MB)
-    minimumCacheTTL: 60,
+    minimumCacheTTL: 86400,
   },
   // Increase body size limit for uploads
   serverExternalPackages: [],

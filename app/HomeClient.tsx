@@ -12,7 +12,6 @@ import {
   FaArrowUp,
   FaVolumeMute,
   FaVolumeUp,
-  FaComments,
   FaArrowRight,
 } from 'react-icons/fa';
 import LoadingScreen from '@/src/components/sections/LoadingScreen';
@@ -105,24 +104,10 @@ export default function HomeClient() {
       );
 
       tl.fromTo(
-        '.pictures-hero-sub',
-        { opacity: 0, y: 15 },
-        { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' },
-        '-=0.7'
-      );
-
-      tl.fromTo(
         '.pictures-sound-btn',
         { opacity: 0, scale: 0.9 },
         { opacity: 1, scale: 1, duration: 0.7, ease: 'power2.out' },
         '-=0.5'
-      );
-
-      tl.fromTo(
-        '.pictures-bottom-right',
-        { opacity: 0, y: 15 },
-        { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' },
-        '-=0.6'
       );
 
       // Scroll triggers for editorial sections
@@ -148,22 +133,13 @@ export default function HomeClient() {
     return () => ctx.revert();
   }, [isLoading]);
 
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-
-
   return (
     <>
       {/* 1. Yellow Glowing Logo Loading Screen (5 seconds duration, shown once per session) */}
       {isLoading && <LoadingScreen onComplete={handleLoadingComplete} />}
 
-      {/* Luxury Editorial Header (Consistent across all pages) */}
-      <EditorialHeader />
+      {/* Luxury Editorial Header (Transparent over hero, glass on scroll) */}
+      <EditorialHeader transparentHero />
 
       <main className="min-h-screen bg-white text-[#111111] selection:bg-[#E5C158] selection:text-black">
         {/* ========================================================
@@ -178,12 +154,13 @@ export default function HomeClient() {
           <div className="absolute inset-0 z-0 overflow-hidden">
             <video
               ref={heroVideoRef}
-              src="/videos/hari-and-nithya.mp4"
+              src="/videos/hari-gokulraj-pictures-hd.mp4"
               poster="/images/hero/hero-bg.png"
               autoPlay
               loop
               muted={!soundOn}
               playsInline
+              preload="auto"
               className="w-full h-full object-cover object-center scale-[1.02]"
             />
 
@@ -195,7 +172,7 @@ export default function HomeClient() {
           {/* Spacer for Fixed Header */}
           <div className="h-24 sm:h-28" />
 
-          {/* BOTTOM HERO CONTENT (Bottom Left Brand & Sound + Bottom Right Explore & Contact) */}
+          {/* BOTTOM HERO CONTENT (Bottom Left Brand & Sound) */}
           <div className="relative z-10 px-6 sm:px-12 pb-8 sm:pb-12 max-w-[1500px] w-full mx-auto flex flex-col md:flex-row md:items-end justify-between gap-8">
             {/* Bottom Left — Brand Identity & Audio Toggle */}
             <div className="flex flex-col items-start gap-4">
@@ -203,9 +180,6 @@ export default function HomeClient() {
                 <h1 className="pictures-hero-brand font-serif text-3xl sm:text-5xl lg:text-6xl tracking-[0.2em] sm:tracking-[0.25em] text-white uppercase font-light leading-tight drop-shadow-md">
                   GOKULRAJ PICTURES
                 </h1>
-                <p className="pictures-hero-sub font-sans text-[10px] sm:text-[12px] tracking-[0.38em] text-[#E5C158] uppercase font-medium mt-2">
-                  CINEMATIC WEDDING LEGACIES
-                </p>
               </div>
 
               {/* Sound Toggle Pill Button (Controls Hero Video Audio) */}
@@ -226,28 +200,6 @@ export default function HomeClient() {
                   </>
                 )}
               </button>
-            </div>
-
-            {/* Bottom Right — Explore & Contact Us (Exact match to Photo 1) */}
-            <div className="pictures-bottom-right flex items-center justify-between md:justify-end gap-6 sm:gap-10">
-              {/* Explore Scroll Trigger */}
-              <button
-                onClick={() => scrollToSection('manifesto')}
-                className="flex items-center gap-3 text-[10px] sm:text-[11px] tracking-[0.32em] text-white/80 hover:text-white transition-colors uppercase group cursor-pointer"
-                aria-label="Explore our work"
-              >
-                <span>EXPLORE</span>
-                <span className="w-8 sm:w-12 h-[1px] bg-white/40 group-hover:w-16 group-hover:bg-[#FFBA00] transition-all duration-300" />
-              </button>
-
-              {/* Contact Us Pill Button with Chat Icon */}
-              <Link
-                href="/contact"
-                className="flex items-center gap-2.5 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border border-white/25 bg-black/60 backdrop-blur-md text-[10px] sm:text-[11px] font-medium tracking-[0.22em] text-white uppercase hover:bg-white hover:text-black hover:border-white transition-all duration-300 shadow-xl cursor-pointer"
-              >
-                <span>CONTACT US</span>
-                <FaComments size={13} className="text-[#E5C158]" />
-              </Link>
             </div>
           </div>
 

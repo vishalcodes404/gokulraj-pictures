@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FaInstagram, FaWhatsapp, FaTh, FaTimes } from 'react-icons/fa';
@@ -13,15 +13,39 @@ const NAV_LINKS = [
   { label: 'CONTACT', href: '/contact' },
 ];
 
-export default function EditorialHeader({ darkMode = false }: { darkMode?: boolean }) {
+export default function EditorialHeader({
+  darkMode = false,
+  transparentHero = false,
+}: {
+  darkMode?: boolean;
+  transparentHero?: boolean;
+}) {
   const pathname = usePathname();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 40);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const isLightOverlay = transparentHero && !isScrolled;
 
   return (
     <>
-      {/* Top Menu Bar — Matching Screenshot Design across all pages */}
+      {/* Top Menu Bar — Transparent over hero, subtle glass on scroll */}
       <header
-        className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md py-4 sm:py-5 border-b border-black/10 shadow-sm text-[#111111] transition-all"
+        className={`fixed top-0 left-0 right-0 z-50 py-4 sm:py-5 transition-all duration-300 ${
+          isLightOverlay
+            ? 'bg-transparent backdrop-blur-[2px] border-b border-white/10 text-white'
+            : isScrolled
+              ? 'bg-white/90 backdrop-blur-md border-b border-black/10 shadow-sm text-[#111111]'
+              : 'bg-transparent backdrop-blur-md border-b border-black/5 text-[#111111]'
+        }`}
         role="banner"
       >
         <div className="max-w-[1500px] mx-auto px-6 sm:px-12 flex items-center justify-between">
@@ -39,10 +63,20 @@ export default function EditorialHeader({ darkMode = false }: { darkMode?: boole
               />
             </div>
             <div className="flex flex-col">
-              <span className="font-serif text-sm sm:text-base tracking-[0.25em] font-medium uppercase leading-tight text-[#111111] group-hover:text-[#B8860B] transition-colors">
+              <span
+                className={`font-serif text-sm sm:text-base tracking-[0.25em] font-medium uppercase leading-tight transition-colors ${
+                  isLightOverlay
+                    ? 'text-white group-hover:text-[#FFBA00]'
+                    : 'text-[#111111] group-hover:text-[#B8860B]'
+                }`}
+              >
                 GOKULRAJ
               </span>
-              <span className="font-sans text-[8px] sm:text-[9px] tracking-[0.45em] text-[#B8860B] uppercase font-light">
+              <span
+                className={`font-sans text-[8px] sm:text-[9px] tracking-[0.45em] uppercase font-light ${
+                  isLightOverlay ? 'text-[#E5C158]' : 'text-[#B8860B]'
+                }`}
+              >
                 PICTURES
               </span>
             </div>
@@ -50,7 +84,9 @@ export default function EditorialHeader({ darkMode = false }: { darkMode?: boole
 
           {/* Desktop Nav Links (Center) — Active item with gold underline */}
           <nav
-            className="hidden md:flex items-center gap-5 lg:gap-7 xl:gap-9 text-[10px] lg:text-[11px] font-sans tracking-[0.22em] lg:tracking-[0.26em] text-[#111111]/80"
+            className={`hidden md:flex items-center gap-5 lg:gap-7 xl:gap-9 text-[10px] lg:text-[11px] font-sans tracking-[0.22em] lg:tracking-[0.26em] ${
+              isLightOverlay ? 'text-white/85' : 'text-[#111111]/80'
+            }`}
             role="navigation"
             aria-label="Main Navigation"
           >
@@ -65,9 +101,13 @@ export default function EditorialHeader({ darkMode = false }: { darkMode?: boole
                   key={link.label}
                   href={link.href}
                   className={`relative py-1 transition-colors cursor-pointer whitespace-nowrap ${
-                    isActive
-                      ? 'text-[#111111] font-semibold'
-                      : 'text-[#111111]/70 hover:text-[#B8860B]'
+                    isLightOverlay
+                      ? isActive
+                        ? 'text-white font-semibold'
+                        : 'text-white/80 hover:text-[#FFBA00]'
+                      : isActive
+                        ? 'text-[#111111] font-semibold'
+                        : 'text-[#111111]/70 hover:text-[#B8860B]'
                   }`}
                 >
                   {link.label}
@@ -80,7 +120,11 @@ export default function EditorialHeader({ darkMode = false }: { darkMode?: boole
           </nav>
 
           {/* Top Right Actions (WhatsApp, Instagram, 9-Dots Grid Menu) */}
-          <div className="flex items-center gap-4 sm:gap-6 text-[#111111]/85 shrink-0">
+          <div
+            className={`flex items-center gap-4 sm:gap-6 shrink-0 ${
+              isLightOverlay ? 'text-white/90' : 'text-[#111111]/85'
+            }`}
+          >
             <a
               href="https://wa.me/919894738911"
               target="_blank"
