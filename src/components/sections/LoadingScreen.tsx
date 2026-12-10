@@ -26,35 +26,35 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
     // Logo entrance
     tl.fromTo(
       logoRef.current,
-      { opacity: 0, scale: 0.85 },
-      { opacity: 1, scale: 1, duration: 0.65, ease: 'power3.out' }
+      { opacity: 0, scale: 0.88 },
+      { opacity: 1, scale: 1, duration: 0.45, ease: 'power3.out' }
     );
 
     // "A DIFFERENT BANNER MEDIA COMPANY" animated reveal in white
     tl.fromTo(
       textRef.current,
-      { opacity: 0, y: 14, letterSpacing: '0.18em' },
+      { opacity: 0, y: 10, letterSpacing: '0.2em' },
       {
         opacity: 1,
         y: 0,
         letterSpacing: '0.35em',
-        duration: 0.75,
+        duration: 0.5,
         ease: 'power3.out',
       },
-      '-=0.3'
+      '-=0.25'
     );
 
-    // 3. Snappy transition out after ~2 seconds
+    // 3. Snappy transition out after ~1.2 seconds
     const timer = setTimeout(() => {
       gsap.to(containerRef.current, {
         opacity: 0,
-        duration: 0.5,
+        duration: 0.35,
         ease: 'power2.inOut',
         onComplete: () => {
           onComplete();
         },
       });
-    }, 2000);
+    }, 1200);
 
     return () => {
       clearTimeout(timer);
