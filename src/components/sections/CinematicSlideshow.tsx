@@ -1,8 +1,8 @@
 'use client';
 
-import Image from 'next/image';
+import { useEffect, useRef } from 'react';
 
-// One iconic photo from each shoot category — pure visual storytelling, no words on slides
+// Ordered showcase photos — pure visual storytelling, no words on slides
 const SHOOT_SLIDES = [
   {
     id: 'slide-1',
@@ -60,27 +60,74 @@ const SHOOT_SLIDES = [
 const MARQUEE_SLIDES = [...SHOOT_SLIDES, ...SHOOT_SLIDES];
 
 export default function CinematicSlideshow() {
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const isPausedRef = useRef(false);
+  const scrollPosRef = useRef(0);
+
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+    const track = trackRef.current;
+    if (!scroller || !track) return;
+
+    let rafId = 0;
+    let lastTime = performance.now();
+    const speedPxPerSec = 55;
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      if (!isPausedRef.current) {
+        const halfWidth = track.scrollWidth / 2;
+        if (halfWidth > 0) {
+          scrollPosRef.current += speedPxPerSec * dt;
+          if (scrollPosRef.current >= halfWidth) {
+            scrollPosRef.current -= halfWidth;
+          }
+          scroller.scrollLeft = scrollPosRef.current;
+        }
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, []);
+
   return (
     <section
       className="relative w-full py-12 sm:py-16 md:py-20 overflow-hidden bg-[#FAF8F5] border-y border-black/5 select-none"
       aria-label="Continuous Photo Showcase"
     >
-      {/* Marquee Track Container with hover pause */}
-      <div className="group relative w-full overflow-hidden flex">
-        <div className="marquee-track flex gap-3 sm:gap-4 md:gap-5 w-max group-hover:[animation-play-state:paused]">
+      {/* Native Scroll Container — avoids CSS transform GPU texture downsampling so photos stay razor-sharp even when zoomed */}
+      <div
+        ref={scrollerRef}
+        onMouseEnter={() => {
+          isPausedRef.current = true;
+        }}
+        onMouseLeave={() => {
+          isPausedRef.current = false;
+        }}
+        className="w-full overflow-hidden flex"
+      >
+        <div
+          ref={trackRef}
+          className="flex gap-3 sm:gap-4 md:gap-5 w-max py-2"
+        >
           {MARQUEE_SLIDES.map((slide, index) => (
             <div
               key={`${slide.id}-${index}`}
               className="relative flex-shrink-0 w-[240px] sm:w-[280px] md:w-[320px] lg:w-[340px] h-[380px] sm:h-[440px] md:h-[500px] lg:h-[520px] rounded-xl sm:rounded-2xl overflow-hidden bg-black/5 shadow-md hover:shadow-2xl transition-all duration-500 hover:-translate-y-1.5 cursor-pointer"
             >
-              <Image
+              <img
                 src={slide.src}
                 alt={slide.alt}
-                fill
-                unoptimized
-                sizes="(max-width: 640px) 240px, (max-width: 768px) 280px, (max-width: 1024px) 320px, 340px"
-                className="object-cover object-center transition-transform duration-700 ease-out hover:scale-105"
-                priority={index < 4}
+                loading="eager"
+                decoding="async"
+                draggable={false}
+                className="w-full h-full object-cover object-center transition-transform duration-700 ease-out hover:scale-105"
               />
               {/* Subtle glass hairline border */}
               <div className="absolute inset-0 rounded-xl sm:rounded-2xl ring-1 ring-inset ring-black/10 pointer-events-none" />
@@ -88,30 +135,6 @@ export default function CinematicSlideshow() {
           ))}
         </div>
       </div>
-
-      {/* Pure CSS Smooth Scrolling Keyframes */}
-      <style jsx>{`
-        .marquee-track {
-          display: flex;
-          width: max-content;
-          animation: marqueeScroll 40s linear infinite;
-        }
-
-        @keyframes marqueeScroll {
-          0% {
-            transform: translate3d(0, 0, 0);
-          }
-          100% {
-            transform: translate3d(-50%, 0, 0);
-          }
-        }
-
-        @media (max-width: 640px) {
-          .marquee-track {
-            animation-duration: 28s;
-          }
-        }
-      `}</style>
     </section>
   );
 }

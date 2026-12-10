@@ -278,23 +278,8 @@ export default function HomeClient() {
                   fill
                   className="object-cover object-center group-hover:scale-105 transition-transform duration-1000 ease-out"
                   sizes="(max-width: 1024px) 100vw, 42vw"
-                  quality={90}
+                  unoptimized
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity pointer-events-none" />
-
-                <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between pointer-events-none">
-                  <div className="flex flex-col">
-                    <span className="font-serif text-sm tracking-[0.2em] text-white uppercase font-light">
-                      Royal Ceremonies
-                    </span>
-                    <span className="font-sans text-[9px] tracking-[0.3em] text-[#E5C158] uppercase font-medium mt-1">
-                      Fine-Art Wedding Heirloom
-                    </span>
-                  </div>
-                  <span className="text-[10px] tracking-[0.2em] text-white/70 uppercase font-sans">
-                    01
-                  </span>
-                </div>
               </div>
             </div>
           </div>
