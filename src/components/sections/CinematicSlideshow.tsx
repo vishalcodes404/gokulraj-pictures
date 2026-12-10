@@ -77,8 +77,8 @@ export default function CinematicSlideshow() {
                 src={slide.src}
                 alt={slide.alt}
                 fill
+                unoptimized
                 sizes="(max-width: 640px) 240px, (max-width: 768px) 280px, (max-width: 1024px) 320px, 340px"
-                quality={90}
                 className="object-cover object-center transition-transform duration-700 ease-out hover:scale-105"
                 priority={index < 4}
               />
@@ -95,7 +95,6 @@ export default function CinematicSlideshow() {
           display: flex;
           width: max-content;
           animation: marqueeScroll 40s linear infinite;
-          will-change: transform;
         }
 
         @keyframes marqueeScroll {
