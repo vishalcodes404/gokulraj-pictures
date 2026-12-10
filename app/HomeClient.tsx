@@ -160,7 +160,7 @@ export default function HomeClient() {
               loop
               muted={!soundOn}
               playsInline
-              preload="auto"
+              preload="metadata"
               className="w-full h-full object-cover object-center scale-[1.02]"
             />
 

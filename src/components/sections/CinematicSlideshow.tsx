@@ -60,15 +60,36 @@ const SHOOT_SLIDES = [
 const MARQUEE_SLIDES = [...SHOOT_SLIDES, ...SHOOT_SLIDES];
 
 export default function CinematicSlideshow() {
+  const sectionRef = useRef<HTMLElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const isPausedRef = useRef(false);
+  const isVisibleRef = useRef(true);
+  const halfWidthRef = useRef(0);
   const scrollPosRef = useRef(0);
 
   useEffect(() => {
+    const section = sectionRef.current;
     const scroller = scrollerRef.current;
     const track = trackRef.current;
-    if (!scroller || !track) return;
+    if (!section || !scroller || !track) return;
+
+    // Cache halfWidth via ResizeObserver so rAF never triggers synchronous layout reflows
+    const updateWidth = () => {
+      halfWidthRef.current = track.scrollWidth / 2;
+    };
+    updateWidth();
+    const resizeObserver = new ResizeObserver(updateWidth);
+    resizeObserver.observe(track);
+
+    // Pause animation when scrolled off-screen to save CPU/GPU
+    const intersectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        isVisibleRef.current = entry.isIntersecting;
+      },
+      { rootMargin: '150px 0px' }
+    );
+    intersectionObserver.observe(section);
 
     let rafId = 0;
     let lastTime = performance.now();
@@ -78,27 +99,30 @@ export default function CinematicSlideshow() {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      if (!isPausedRef.current) {
-        const halfWidth = track.scrollWidth / 2;
-        if (halfWidth > 0) {
-          scrollPosRef.current += speedPxPerSec * dt;
-          if (scrollPosRef.current >= halfWidth) {
-            scrollPosRef.current -= halfWidth;
-          }
-          scroller.scrollLeft = scrollPosRef.current;
+      if (!isPausedRef.current && isVisibleRef.current && halfWidthRef.current > 0) {
+        scrollPosRef.current += speedPxPerSec * dt;
+        if (scrollPosRef.current >= halfWidthRef.current) {
+          scrollPosRef.current -= halfWidthRef.current;
         }
+        scroller.scrollLeft = scrollPosRef.current;
       }
 
       rafId = requestAnimationFrame(tick);
     };
 
     rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    return () => {
+      cancelAnimationFrame(rafId);
+      resizeObserver.disconnect();
+      intersectionObserver.disconnect();
+    };
   }, []);
 
   return (
     <section
+      ref={sectionRef}
       className="relative w-full py-12 sm:py-16 md:py-20 overflow-hidden bg-[#FAF8F5] border-y border-black/5 select-none"
+      style={{ contain: 'layout paint' }}
       aria-label="Continuous Photo Showcase"
     >
       {/* Native Scroll Container — avoids CSS transform GPU texture downsampling so photos stay razor-sharp even when zoomed */}
@@ -119,12 +143,12 @@ export default function CinematicSlideshow() {
           {MARQUEE_SLIDES.map((slide, index) => (
             <div
               key={`${slide.id}-${index}`}
-              className="relative flex-shrink-0 w-[240px] sm:w-[280px] md:w-[320px] lg:w-[340px] h-[380px] sm:h-[440px] md:h-[500px] lg:h-[520px] rounded-xl sm:rounded-2xl overflow-hidden bg-black/5 shadow-md hover:shadow-2xl transition-all duration-500 hover:-translate-y-1.5 cursor-pointer"
+              className="relative flex-shrink-0 w-[240px] sm:w-[280px] md:w-[320px] lg:w-[340px] h-[380px] sm:h-[440px] md:h-[500px] lg:h-[520px] rounded-xl sm:rounded-2xl overflow-hidden bg-black/5 shadow-md hover:shadow-xl transition-transform duration-500 hover:-translate-y-1.5 cursor-pointer"
             >
               <img
                 src={slide.src}
                 alt={slide.alt}
-                loading="eager"
+                loading={index < 6 ? 'eager' : 'lazy'}
                 decoding="async"
                 draggable={false}
                 className="w-full h-full object-cover object-center transition-transform duration-700 ease-out hover:scale-105"
