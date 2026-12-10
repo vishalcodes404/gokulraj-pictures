@@ -63,7 +63,6 @@ export default function CinematicSlideshow() {
   const sectionRef = useRef<HTMLElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const isPausedRef = useRef(false);
   const isVisibleRef = useRef(true);
   const halfWidthRef = useRef(0);
   const scrollPosRef = useRef(0);
@@ -99,7 +98,7 @@ export default function CinematicSlideshow() {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      if (!isPausedRef.current && isVisibleRef.current && halfWidthRef.current > 0) {
+      if (isVisibleRef.current && halfWidthRef.current > 0) {
         scrollPosRef.current += speedPxPerSec * dt;
         if (scrollPosRef.current >= halfWidthRef.current) {
           scrollPosRef.current -= halfWidthRef.current;
@@ -125,15 +124,9 @@ export default function CinematicSlideshow() {
       style={{ contain: 'layout paint' }}
       aria-label="Continuous Photo Showcase"
     >
-      {/* Native Scroll Container — avoids CSS transform GPU texture downsampling so photos stay razor-sharp even when zoomed */}
+      {/* Native Scroll Container — continuous movement, avoids CSS transform GPU texture downsampling */}
       <div
         ref={scrollerRef}
-        onMouseEnter={() => {
-          isPausedRef.current = true;
-        }}
-        onMouseLeave={() => {
-          isPausedRef.current = false;
-        }}
         className="w-full overflow-hidden flex"
       >
         <div
