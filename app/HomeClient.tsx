@@ -111,39 +111,24 @@ export default function HomeClient() {
     return () => observer.disconnect();
   }, []);
 
-  // Entrance animations when loading completes
+  // Scroll triggers for editorial sections (keep hero LCP element immediately visible)
   useEffect(() => {
     if (isLoading) return;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ delay: 0.2 });
-
-      tl.fromTo(
-        '.pictures-hero-brand',
-        { opacity: 0, y: 35 },
-        { opacity: 1, y: 0, duration: 1.2, ease: 'power3.out' }
-      );
-
-      tl.fromTo(
-        '.pictures-sound-btn',
-        { opacity: 0, scale: 0.9 },
-        { opacity: 1, scale: 1, duration: 0.7, ease: 'power2.out' },
-        '-=0.5'
-      );
-
-      // Scroll triggers for editorial sections
       gsap.utils.toArray<HTMLElement>('.reveal-item').forEach((elem) => {
         gsap.fromTo(
           elem,
-          { opacity: 0, y: 35 },
+          { opacity: 0, y: 28 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.85,
+            duration: 0.7,
             ease: 'power3.out',
+            clearProps: 'transform',
             scrollTrigger: {
               trigger: elem,
-              start: 'top 85%',
+              start: 'top 88%',
               toggleActions: 'play none none none',
             },
           }
@@ -168,21 +153,20 @@ export default function HomeClient() {
             ======================================================== */}
         <section
           ref={heroRef}
-          className="relative w-full h-[100vh] min-h-[640px] overflow-hidden flex flex-col justify-between"
+          className="relative w-full h-[100vh] min-h-[640px] overflow-hidden flex flex-col justify-between bg-[#050505]"
           id="hero"
         >
-          {/* Background Cinematic Video with Fallback Poster */}
-          <div className="absolute inset-0 z-0 overflow-hidden">
+          {/* Background Cinematic Video (video only, no fallback poster image) */}
+          <div className="absolute inset-0 z-0 overflow-hidden bg-[#050505]">
             <video
               ref={heroVideoRef}
               src="/videos/hari-gokulraj-pictures-hd.mp4"
-              poster="/images/hero/hero-bg.png"
               autoPlay
               loop
               muted={!soundOn}
               playsInline
               disablePictureInPicture
-              preload="metadata"
+              preload="auto"
               className="w-full h-full object-cover object-center"
             />
 

@@ -14,47 +14,43 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
   const textRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // 1. Preload Hero Image
-    if (typeof window !== 'undefined') {
-      const heroImage = new window.Image();
-      heroImage.src = '/images/hero/hero-bg.png';
-    }
-
-    // 2. Animate logo and subtitle entrance
+    // 1. Animate logo and subtitle entrance
     const tl = gsap.timeline();
 
     // Logo entrance
     tl.fromTo(
       logoRef.current,
-      { opacity: 0, scale: 0.88 },
-      { opacity: 1, scale: 1, duration: 0.45, ease: 'power3.out' }
+      { opacity: 0, scale: 0.9 },
+      { opacity: 1, scale: 1, duration: 0.3, ease: 'power3.out' }
     );
 
     // "A DIFFERENT BANNER MEDIA COMPANY" animated reveal in white
     tl.fromTo(
       textRef.current,
-      { opacity: 0, y: 10, letterSpacing: '0.2em' },
+      { opacity: 0, y: 8 },
       {
         opacity: 1,
         y: 0,
-        letterSpacing: '0.35em',
-        duration: 0.5,
+        duration: 0.35,
         ease: 'power3.out',
       },
-      '-=0.25'
+      '-=0.15'
     );
 
-    // 3. Snappy transition out after ~1.2 seconds
+    // 2. Fast transition out after ~700ms so LCP & interactivity stay snappy
     const timer = setTimeout(() => {
+      if (containerRef.current) {
+        containerRef.current.style.pointerEvents = 'none';
+      }
       gsap.to(containerRef.current, {
         opacity: 0,
-        duration: 0.35,
-        ease: 'power2.inOut',
+        duration: 0.25,
+        ease: 'power2.out',
         onComplete: () => {
           onComplete();
         },
       });
-    }, 1200);
+    }, 700);
 
     return () => {
       clearTimeout(timer);
