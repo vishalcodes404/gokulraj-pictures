@@ -328,7 +328,6 @@ export default function OurWork() {
 
   // Video modal state
   const [activeVideo, setActiveVideo] = useState<(typeof FEATURED_FILMS)[0] | null>(null);
-  const [activeReel, setActiveReel] = useState<(typeof REELS_DATA)[0] | null>(null);
   const [isMuted, setIsMuted] = useState(false);
 
   // Sync with URL query on mount if present
@@ -899,10 +898,13 @@ export default function OurWork() {
 
             {/* 4 Vertical Reel Cards Grid */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-              {REELS_DATA.map((reel, idx) => (
-                <div
+              {REELS_DATA.map((reel) => (
+                <a
                   key={reel.id}
-                  onClick={() => setActiveReel(reel)}
+                  href={reel.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Watch ${reel.title} on Instagram`}
                   className="group relative rounded-2xl sm:rounded-3xl overflow-hidden bg-black border border-black/10 shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-1.5 cursor-pointer flex flex-col justify-end aspect-[9/16]"
                 >
                   <Image
@@ -919,7 +921,7 @@ export default function OurWork() {
                       <FaPlay size={14} className="translate-x-0.5" />
                     </div>
                   </div>
-                </div>
+                </a>
               ))}
             </div>
           </div>
@@ -1060,69 +1062,6 @@ export default function OurWork() {
                 >
                   Close
                 </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ========================================================================= */}
-      {/* VERTICAL REEL PLAYER MODAL */}
-      {/* ========================================================================= */}
-      {activeReel && (
-        <div className="fixed inset-0 z-[999999] bg-black/95 backdrop-blur-xl flex items-center justify-center p-4 animate-fadeIn text-white">
-          <div className="relative w-full max-w-sm sm:max-w-md h-[85vh] bg-[#111111] border border-white/15 rounded-3xl overflow-hidden shadow-2xl flex flex-col justify-between">
-            {/* Top Reel Bar */}
-            <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between bg-black/50 backdrop-blur-md p-3 rounded-2xl border border-white/10">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full overflow-hidden border border-[#FFBA00] bg-black">
-                  <img src="/images/logo.png" alt="Logo" className="w-full h-full object-cover" />
-                </div>
-                <div>
-                  <span className="text-xs font-semibold text-white block leading-tight">
-                    gokulrajpictures
-                  </span>
-                  <span className="text-[10px] text-white/60 font-sans tracking-wider block">
-                    {activeReel.couple}
-                  </span>
-                </div>
-              </div>
-              <button
-                onClick={() => setActiveReel(null)}
-                className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all cursor-pointer"
-                aria-label="Close Reel"
-              >
-                <FaTimes size={16} />
-              </button>
-            </div>
-
-            {/* Reel Embed Area */}
-            <div className="relative w-full h-full bg-black pt-14 pb-28">
-              <iframe
-                src={activeReel.embedUrl}
-                title={activeReel.title}
-                className="w-full h-full border-0"
-                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                allowFullScreen
-              />
-            </div>
-
-            {/* Bottom Reel Caption */}
-            <div className="absolute bottom-4 left-4 right-4 z-20 bg-black/60 backdrop-blur-md p-4 rounded-2xl border border-white/10 text-left">
-              <h4 className="font-serif text-sm font-medium text-white">{activeReel.title}</h4>
-              <p className="text-[11px] text-white/70 font-sans mt-1">🎵 {activeReel.audio}</p>
-              <div className="flex items-center justify-between mt-3 pt-2 border-t border-white/10 text-xs">
-                <span className="text-[#FFBA00] font-mono text-[11px]">
-                  {activeReel.views} Views • {activeReel.likes} Likes
-                </span>
-                <a
-                  href={activeReel.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs font-sans tracking-wider uppercase text-white hover:text-[#FFBA00] font-semibold"
-                >
-                  View on Instagram ↗
-                </a>
               </div>
             </div>
           </div>
