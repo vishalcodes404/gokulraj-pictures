@@ -6,52 +6,52 @@ import { useEffect, useRef } from 'react';
 const SHOOT_SLIDES = [
   {
     id: 'slide-1',
-    src: '/images/slideshow/01.jpg',
+    src: '/images/slideshow/01.jpg?v=3',
     alt: 'Gokulraj Pictures Showcase 1',
   },
   {
     id: 'slide-2',
-    src: '/images/slideshow/02.jpg',
+    src: '/images/slideshow/02.jpg?v=3',
     alt: 'Gokulraj Pictures Showcase 2',
   },
   {
     id: 'slide-3',
-    src: '/images/slideshow/03.jpg',
+    src: '/images/slideshow/03.jpg?v=3',
     alt: 'Gokulraj Pictures Showcase 3',
   },
   {
     id: 'slide-4',
-    src: '/images/slideshow/04.jpg',
+    src: '/images/slideshow/04.jpg?v=3',
     alt: 'Gokulraj Pictures Showcase 4',
   },
   {
     id: 'slide-5',
-    src: '/images/slideshow/05.jpg',
+    src: '/images/slideshow/05.jpg?v=3',
     alt: 'Gokulraj Pictures Showcase 5',
   },
   {
     id: 'slide-6',
-    src: '/images/slideshow/06.jpg',
+    src: '/images/slideshow/06.jpg?v=3',
     alt: 'Gokulraj Pictures Showcase 6',
   },
   {
     id: 'slide-7',
-    src: '/images/slideshow/07.jpg',
+    src: '/images/slideshow/07.jpg?v=3',
     alt: 'Gokulraj Pictures Showcase 7',
   },
   {
     id: 'slide-8',
-    src: '/images/slideshow/08.jpg',
+    src: '/images/slideshow/08.jpg?v=3',
     alt: 'Gokulraj Pictures Showcase 8',
   },
   {
     id: 'slide-9',
-    src: '/images/slideshow/09.jpg',
+    src: '/images/slideshow/09.jpg?v=3',
     alt: 'Gokulraj Pictures Showcase 9',
   },
   {
     id: 'slide-10',
-    src: '/images/slideshow/10.jpg',
+    src: '/images/slideshow/10.jpg?v=3',
     alt: 'Gokulraj Pictures Showcase 10',
   },
 ];
