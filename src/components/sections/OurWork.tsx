@@ -274,8 +274,9 @@ const REELS_DATA = [
     views: '248K',
     likes: '28.4K',
     audio: 'Kadhale Kadhale (Fine-Art Edit)',
-    thumbnail: '/images/couples/dharan-sree-1.jpg',
-    instagramUrl: 'https://instagram.com/gokulrajpictures',
+    thumbnail: '/images/reels/reel-1.jpg',
+    embedUrl: 'https://www.instagram.com/reel/DgLD7YpziJT/embed/',
+    instagramUrl: 'https://www.instagram.com/reel/DgLD7YpziJT/?gwpx=MXZ2NmdpaDY4bHc2dQ==',
   },
   {
     id: 'reel-2',
@@ -284,8 +285,9 @@ const REELS_DATA = [
     views: '310K',
     likes: '36.1K',
     audio: 'Aagaasatha (Acoustic Strings)',
-    thumbnail: '/images/couples/arun-divya-2.jpg',
-    instagramUrl: 'https://instagram.com/gokulrajpictures',
+    thumbnail: '/images/reels/reel-2.jpg',
+    embedUrl: 'https://www.instagram.com/reel/DeNTOw_Twjt/embed/',
+    instagramUrl: 'https://www.instagram.com/reel/DeNTOw_Twjt/?avpt=MXQ5dXB6cHYwMXRqMg==',
   },
   {
     id: 'reel-3',
@@ -294,8 +296,9 @@ const REELS_DATA = [
     views: '185K',
     likes: '19.8K',
     audio: 'Dheera Dheera (Live Dhol Beat)',
-    thumbnail: '/images/couples/vikram-meera-2.jpg',
-    instagramUrl: 'https://instagram.com/gokulrajpictures',
+    thumbnail: '/images/reels/reel-3.jpg',
+    embedUrl: 'https://www.instagram.com/reel/DbszYbHzbhr/embed/',
+    instagramUrl: 'https://www.instagram.com/reel/DbszYbHzbhr/?fqnt=MTZ1dWttZDE5bzRhbQ==',
   },
   {
     id: 'reel-4',
@@ -304,8 +307,9 @@ const REELS_DATA = [
     views: '420K',
     likes: '52.3K',
     audio: 'Chellamma (Wedding Euphoria)',
-    thumbnail: '/images/couples/dharan-sree-3.jpg',
-    instagramUrl: 'https://instagram.com/gokulrajpictures',
+    thumbnail: '/images/reels/reel-4.jpg',
+    embedUrl: 'https://www.instagram.com/reel/DghsEz4yQJT/embed/',
+    instagramUrl: 'https://www.instagram.com/reel/DghsEz4yQJT/?evlk=MWxxMjVsaG0xODJvbw==',
   },
 ];
 
@@ -1121,25 +1125,15 @@ export default function OurWork() {
               </button>
             </div>
 
-            {/* Reel Video Area */}
-            <div className="relative w-full h-full bg-black">
-              <video
-                src="/videos/demo-film.mp4"
-                controls
-                autoPlay
-                loop
-                muted={isMuted}
-                className="w-full h-full object-cover"
+            {/* Reel Embed Area */}
+            <div className="relative w-full h-full bg-black pt-14 pb-28">
+              <iframe
+                src={activeReel.embedUrl}
+                title={activeReel.title}
+                className="w-full h-full border-0"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                allowFullScreen
               />
-
-              {/* Sound Toggle Button */}
-              <button
-                onClick={() => setIsMuted(!isMuted)}
-                className="absolute bottom-24 right-4 z-20 p-3 rounded-full bg-black/60 backdrop-blur-md text-white border border-white/20 hover:scale-110 transition-all cursor-pointer"
-                aria-label="Toggle Mute"
-              >
-                {isMuted ? <FaVolumeMute size={16} /> : <FaVolumeUp size={16} />}
-              </button>
             </div>
 
             {/* Bottom Reel Caption */}
