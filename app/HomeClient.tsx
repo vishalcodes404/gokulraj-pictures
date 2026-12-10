@@ -273,7 +273,7 @@ export default function HomeClient() {
             <div className="lg:col-span-5 reveal-item w-full">
               <div className="relative aspect-[4/5] sm:aspect-[3/4] lg:aspect-[4/5] w-full rounded-2xl overflow-hidden border border-black/10 shadow-xl group">
                 <Image
-                  src="/images/portfolio/wedding-1.png"
+                  src="/images/manifesto-featured.jpg"
                   alt="Royal Indian Wedding Photography by Gokulraj Pictures"
                   fill
                   className="object-cover object-center group-hover:scale-105 transition-transform duration-1000 ease-out"
