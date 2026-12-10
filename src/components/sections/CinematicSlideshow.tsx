@@ -6,52 +6,52 @@ import Image from 'next/image';
 const SHOOT_SLIDES = [
   {
     id: 'slide-1',
-    src: '/images/slideshow/03.jpg',
+    src: '/images/slideshow/01.jpg',
     alt: 'Gokulraj Pictures Showcase 1',
   },
   {
     id: 'slide-2',
-    src: '/images/slideshow/06.jpg',
+    src: '/images/slideshow/02.jpg',
     alt: 'Gokulraj Pictures Showcase 2',
   },
   {
     id: 'slide-3',
-    src: '/images/slideshow/07.jpg',
+    src: '/images/slideshow/03.jpg',
     alt: 'Gokulraj Pictures Showcase 3',
   },
   {
     id: 'slide-4',
-    src: '/images/slideshow/08.jpg',
+    src: '/images/slideshow/04.jpg',
     alt: 'Gokulraj Pictures Showcase 4',
   },
   {
     id: 'slide-5',
-    src: '/images/slideshow/09.jpg',
+    src: '/images/slideshow/05.jpg',
     alt: 'Gokulraj Pictures Showcase 5',
   },
   {
     id: 'slide-6',
-    src: '/images/slideshow/10.jpg',
+    src: '/images/slideshow/06.jpg',
     alt: 'Gokulraj Pictures Showcase 6',
   },
   {
     id: 'slide-7',
-    src: '/images/slideshow/11.jpg',
+    src: '/images/slideshow/07.jpg',
     alt: 'Gokulraj Pictures Showcase 7',
   },
   {
     id: 'slide-8',
-    src: '/images/slideshow/12.jpg',
+    src: '/images/slideshow/08.jpg',
     alt: 'Gokulraj Pictures Showcase 8',
   },
   {
     id: 'slide-9',
-    src: '/images/slideshow/13.jpg',
+    src: '/images/slideshow/09.jpg',
     alt: 'Gokulraj Pictures Showcase 9',
   },
   {
     id: 'slide-10',
-    src: '/images/slideshow/15.jpg',
+    src: '/images/slideshow/10.jpg',
     alt: 'Gokulraj Pictures Showcase 10',
   },
 ];
