@@ -913,40 +913,11 @@ export default function OurWork() {
                     sizes="(max-width: 768px) 50vw, 25vw"
                   />
 
-                  {/* Vignette Gradients */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/30 opacity-80 group-hover:opacity-70 transition-opacity" />
-
-                  {/* Top Views Badge */}
-                  <div className="absolute top-3 left-3 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full text-[9px] sm:text-[10px] tracking-wider font-mono text-white flex items-center gap-1.5 border border-white/10">
-                    <FaEye size={10} className="text-[#FFBA00]" />
-                    <span>{reel.views}</span>
-                  </div>
-
-                  {/* Top Right Likes */}
-                  <div className="absolute top-3 right-3 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full text-[9px] sm:text-[10px] tracking-wider font-mono text-white flex items-center gap-1 border border-white/10">
-                    <FaHeart size={10} className="text-red-500" />
-                    <span>{reel.likes}</span>
-                  </div>
-
-                  {/* Center Play Icon on Hover */}
+                  {/* Center Play Icon */}
                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                     <div className="w-12 h-12 rounded-full bg-white/90 text-black flex items-center justify-center pl-1 group-hover:scale-120 group-hover:bg-[#FFBA00] transition-all duration-300 shadow-xl opacity-90 group-hover:opacity-100">
                       <FaPlay size={14} className="translate-x-0.5" />
                     </div>
-                  </div>
-
-                  {/* Bottom Text Content */}
-                  <div className="relative z-10 p-3.5 sm:p-5 text-left text-white">
-                    <span className="text-[9px] tracking-[0.2em] text-[#FFBA00] uppercase font-sans font-bold block mb-1">
-                      {reel.couple}
-                    </span>
-                    <h4 className="font-serif text-xs sm:text-sm font-medium leading-tight text-white line-clamp-2">
-                      {reel.title}
-                    </h4>
-                    <p className="text-[9px] sm:text-[10px] text-white/70 font-sans tracking-wide truncate mt-1.5 flex items-center gap-1">
-                      <span>🎵</span>
-                      <span>{reel.audio}</span>
-                    </p>
                   </div>
                 </div>
               ))}
