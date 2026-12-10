@@ -26,7 +26,8 @@ export default function EditorialHeader({
 
   useEffect(() => {
     const onScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      const next = window.scrollY > 40;
+      setIsScrolled((prev) => (prev === next ? prev : next));
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -37,14 +38,14 @@ export default function EditorialHeader({
 
   return (
     <>
-      {/* Top Menu Bar — Transparent over hero, subtle glass on scroll */}
+      {/* Top Menu Bar — Transparent over hero, crisp glass on scroll */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 py-4 sm:py-5 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 py-4 sm:py-5 transition-colors duration-300 ${
           isLightOverlay
-            ? 'bg-transparent backdrop-blur-[2px] border-b border-white/10 text-white'
+            ? 'bg-transparent border-b border-white/10 text-white'
             : isScrolled
-              ? 'bg-white/90 backdrop-blur-md border-b border-black/10 shadow-sm text-[#111111]'
-              : 'bg-transparent backdrop-blur-md border-b border-black/5 text-[#111111]'
+              ? 'bg-white/95 backdrop-blur-sm border-b border-black/10 shadow-sm text-[#111111]'
+              : 'bg-transparent backdrop-blur-sm border-b border-black/5 text-[#111111]'
         }`}
         role="banner"
       >

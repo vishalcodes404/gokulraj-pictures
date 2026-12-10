@@ -90,6 +90,27 @@ export default function HomeClient() {
     }
   };
 
+  // Pause hero video when scrolled out of view to keep scrolling & other sections lag-free
+  useEffect(() => {
+    const heroEl = heroRef.current;
+    const videoEl = heroVideoRef.current;
+    if (!heroEl || !videoEl) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          videoEl.play().catch(() => {});
+        } else {
+          videoEl.pause();
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(heroEl);
+    return () => observer.disconnect();
+  }, []);
+
   // Entrance animations when loading completes
   useEffect(() => {
     if (isLoading) return;
@@ -160,8 +181,9 @@ export default function HomeClient() {
               loop
               muted={!soundOn}
               playsInline
+              disablePictureInPicture
               preload="metadata"
-              className="w-full h-full object-cover object-center scale-[1.02]"
+              className="w-full h-full object-cover object-center"
             />
 
             {/* Subtle Vignette Gradients for Text Legibility */}
