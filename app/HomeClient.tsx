@@ -18,6 +18,7 @@ import LoadingScreen from '@/src/components/sections/LoadingScreen';
 import EditorialHeader from '@/src/components/sections/EditorialHeader';
 import DifferentBannerSection from '@/src/components/sections/DifferentBannerSection';
 import CinematicSlideshow from '@/src/components/sections/CinematicSlideshow';
+import { DEFAULT_SITE_DATA, getSiteData, subscribeStore, type SiteData } from '@/src/lib/siteStore';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -53,6 +54,13 @@ const TESTIMONIALS = [
 export default function HomeClient() {
   const [isLoading, setIsLoading] = useState(() => !hasShownIntro);
   const [soundOn, setSoundOn] = useState(false);
+  const [siteData, setSiteData] = useState<SiteData>(DEFAULT_SITE_DATA);
+
+  useEffect(() => {
+    const sync = () => setSiteData(getSiteData());
+    sync();
+    return subscribeStore(sync);
+  }, []);
 
   // Skip loading screen if already shown in this browser session (e.g. after reload)
   useEffect(() => {
@@ -158,17 +166,19 @@ export default function HomeClient() {
         >
           {/* Background Cinematic Video (video only, no fallback poster image) */}
           <div className="absolute inset-0 z-0 overflow-hidden bg-[#050505]">
-            <video
-              ref={heroVideoRef}
-              src="/videos/hari-gokulraj-pictures-hd.mp4"
-              autoPlay
-              loop
-              muted={!soundOn}
-              playsInline
-              disablePictureInPicture
-              preload="auto"
-              className="w-full h-full object-cover object-center"
-            />
+            {siteData.heroVideoUrl && (
+              <video
+                ref={heroVideoRef}
+                src={siteData.heroVideoUrl}
+                autoPlay
+                loop
+                muted={!soundOn}
+                playsInline
+                disablePictureInPicture
+                preload="auto"
+                className="w-full h-full object-cover object-center"
+              />
+            )}
 
             {/* Subtle Vignette Gradients for Text Legibility */}
             <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/45 pointer-events-none" />
@@ -193,7 +203,7 @@ export default function HomeClient() {
                   />
                 </div>
                 <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl tracking-[0.2em] sm:tracking-[0.25em] text-white uppercase font-light leading-tight drop-shadow-md">
-                  GOKULRAJ PICTURES
+                  {siteData.heroTitle}
                 </h1>
               </div>
 
@@ -235,59 +245,45 @@ export default function HomeClient() {
             {/* Left Column: Left-aligned Text */}
             <div className="lg:col-span-7 flex flex-col items-start text-left reveal-item">
               <span className="text-[10px] sm:text-[11px] tracking-[0.45em] text-[#B8860B] uppercase font-sans font-medium block mb-6">
-                THE VISION • COIMBATORE &amp; WORLDWIDE
+                {siteData.vision.eyebrow}
               </span>
               <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-light tracking-[0.03em] text-[#111111] leading-[1.3] text-left mb-8">
-                “Every sacred moment is an heirloom. Every single second, a timeless legacy.”
+                {siteData.vision.quote}
               </h2>
               <p className="font-sans text-sm sm:text-base text-[#444444] font-light leading-relaxed text-left max-w-xl mb-12">
-                Guided by natural light, emotional sincerity, and fine-art editorial discipline, Gokulraj
-                Pictures creates visual heirlooms that transcend trends. We do not manufacture poses;
-                we immortalize your heritage.
+                {siteData.vision.description}
               </p>
 
               {/* Gokulraj Pictures Metric Accolades */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-black/10 w-full">
-                <div className="flex flex-col items-start">
-                  <span className="font-serif text-3xl sm:text-4xl text-[#B8860B] font-light">8+</span>
-                  <span className="text-[10px] tracking-[0.2em] text-[#666666] uppercase mt-2 font-medium">
-                    Years of Mastery
-                  </span>
-                </div>
-                <div className="flex flex-col items-start">
-                  <span className="font-serif text-3xl sm:text-4xl text-[#B8860B] font-light">250+</span>
-                  <span className="text-[10px] tracking-[0.2em] text-[#666666] uppercase mt-2 font-medium">
-                    Weddings Chronicled
-                  </span>
-                </div>
-                <div className="flex flex-col items-start">
-                  <span className="font-serif text-3xl sm:text-4xl text-[#B8860B] font-light">100%</span>
-                  <span className="text-[10px] tracking-[0.2em] text-[#666666] uppercase mt-2 font-medium">
-                    Bespoke Curation
-                  </span>
-                </div>
-                <div className="flex flex-col items-start">
-                  <span className="font-serif text-3xl sm:text-4xl text-[#B8860B] font-light">Global</span>
-                  <span className="text-[10px] tracking-[0.2em] text-[#666666] uppercase mt-2 font-medium">
-                    Destination Access
-                  </span>
-                </div>
+                {siteData.vision.metrics.map((metric, idx) => (
+                  <div key={idx} className="flex flex-col items-start">
+                    <span className="font-serif text-3xl sm:text-4xl text-[#B8860B] font-light">
+                      {metric.value}
+                    </span>
+                    <span className="text-[10px] tracking-[0.2em] text-[#666666] uppercase mt-2 font-medium">
+                      {metric.label}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
 
             {/* Right Column: Curated Wedding Photo */}
-            <div className="lg:col-span-5 reveal-item w-full">
-              <div className="relative aspect-[4/5] sm:aspect-[3/4] lg:aspect-[4/5] w-full rounded-2xl overflow-hidden border border-black/10 shadow-xl group">
-                <Image
-                  src="/images/manifesto-featured.jpg"
-                  alt="Royal Indian Wedding Photography by Gokulraj Pictures"
-                  fill
-                  className="object-cover object-center group-hover:scale-105 transition-transform duration-1000 ease-out"
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  unoptimized
-                />
+            {siteData.vision.image && (
+              <div className="lg:col-span-5 reveal-item w-full">
+                <div className="relative aspect-[4/5] sm:aspect-[3/4] lg:aspect-[4/5] w-full rounded-2xl overflow-hidden border border-black/10 shadow-xl group">
+                  <Image
+                    src={siteData.vision.image}
+                    alt="Royal Indian Wedding Photography by Gokulraj Pictures"
+                    fill
+                    className="object-cover object-center group-hover:scale-105 transition-transform duration-1000 ease-out"
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    unoptimized
+                  />
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </section>
 
@@ -318,35 +314,7 @@ export default function HomeClient() {
 
             {/* Featured Couples Grid */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {[
-                {
-                  id: 'dharan-sree',
-                  names: 'Dharan & Sree',
-                  tagline: 'A Sacred Kongu & Madhwa Heritage Celebration',
-                  location: 'Coimbatore, Tamil Nadu',
-                  date: 'November 2025',
-                  image: '/images/couples/dharan-sree-1.jpg',
-                  photoCount: 6,
-                },
-                {
-                  id: 'arun-divya',
-                  names: 'Arun & Divya',
-                  tagline: 'Coastal Sunset Romance & Sacred Mangalyam',
-                  location: 'Mahabalipuram',
-                  date: 'January 2026',
-                  image: '/images/couples/arun-divya-1.jpg',
-                  photoCount: 6,
-                },
-                {
-                  id: 'vikram-meera',
-                  names: 'Vikram & Meera',
-                  tagline: 'Palace Heritage Grandeur & High-Energy Sangeet',
-                  location: 'Bangalore',
-                  date: 'December 2025',
-                  image: '/images/couples/vikram-meera-1.jpg',
-                  photoCount: 6,
-                },
-              ].map((couple, idx) => (
+              {siteData.couples.slice(0, 3).map((couple, idx) => (
                 <Link
                   key={couple.id}
                   href={`/our-work?couple=${couple.id}`}
@@ -354,20 +322,22 @@ export default function HomeClient() {
                 >
                   {/* Image */}
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-gray-100">
-                    <Image
-                      src={couple.image}
-                      alt={couple.names}
-                      fill
-                      className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      quality={90}
-                    />
+                    {couple.coverImage && (
+                      <Image
+                        src={couple.coverImage}
+                        alt={couple.names}
+                        fill
+                        className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        unoptimized
+                      />
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
                     <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] tracking-[0.2em] font-medium text-[#111111]">
                       COUPLE 0{idx + 1}
                     </div>
                     <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full text-[10px] tracking-[0.18em] font-sans font-bold text-[#111111] shadow-sm">
-                      {couple.photoCount} PHOTOS
+                      {couple.photos.length} PHOTOS
                     </div>
                   </div>
 
@@ -433,32 +403,7 @@ export default function HomeClient() {
 
             {/* Studio Categories Grid */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {[
-                {
-                  id: 'model',
-                  number: '01',
-                  title: 'MODEL SHOOT',
-                  tagline: 'High-Fashion Portfolios & Editorial Lookbooks',
-                  image: '/images/studio/model-1.jpg',
-                  tags: ['Fashion Portraits', 'Agency Tests', 'Editorial', 'Lookbooks'],
-                },
-                {
-                  id: 'baby',
-                  number: '02',
-                  title: 'BABY & NEWBORN',
-                  tagline: 'Dreamy Milestone & Newborn Sessions',
-                  image: '/images/studio/baby-1.jpg',
-                  tags: ['Newborn', 'Cake Smash', 'Milestone', 'Family Portraits'],
-                },
-                {
-                  id: 'commercial',
-                  number: '03',
-                  title: 'COMMERCIAL / BRAND',
-                  tagline: 'Product Photography & Brand Campaigns',
-                  image: '/images/studio/commercial-1.jpg',
-                  tags: ['Product Shoots', 'E-Commerce', 'Social Media', 'Brand Films'],
-                },
-              ].map((studio) => (
+              {siteData.homeStudioCards.map((studio) => (
                 <Link
                   key={studio.id}
                   href="/studio-space"
@@ -466,14 +411,16 @@ export default function HomeClient() {
                 >
                   {/* Image */}
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-gray-100">
-                    <Image
-                      src={studio.image}
-                      alt={studio.title}
-                      fill
-                      className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      quality={90}
-                    />
+                    {studio.image && (
+                      <Image
+                        src={studio.image}
+                        alt={studio.title}
+                        fill
+                        className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        unoptimized
+                      />
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-50 group-hover:opacity-30 transition-opacity" />
                     <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] tracking-[0.2em] font-medium text-[#111111]">
                       {studio.number}

@@ -13,6 +13,7 @@ import {
   FaPaperPlane,
 } from 'react-icons/fa';
 import { BRAND } from '@/src/constants/navigation';
+import { addInquiry } from '@/src/lib/siteStore';
 
 export default function Contact() {
   const containerRef = useRef<HTMLElement>(null);
@@ -26,6 +27,7 @@ export default function Contact() {
     service: 'Royal Wedding Photography',
     message: '',
   });
+  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -65,9 +67,21 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const text = `Hi Gokulraj Pictures!\n\nName: ${formData.name}\nPhone: ${formData.phone}\nEmail: ${formData.email}\nService: ${formData.service}\nMessage: ${formData.message}`;
-    const whatsappUrl = `https://wa.me/919894738911?text=${encodeURIComponent(text)}`;
-    window.open(whatsappUrl, '_blank');
+    addInquiry({
+      name: formData.name,
+      phone: formData.phone,
+      email: formData.email,
+      service: formData.service,
+      message: formData.message,
+    });
+    setSubmitted(true);
+    setFormData({
+      name: '',
+      phone: '',
+      email: '',
+      service: 'Royal Wedding Photography',
+      message: '',
+    });
   };
 
   return (
@@ -309,11 +323,17 @@ export default function Contact() {
               />
             </div>
 
+            {submitted && (
+              <div className="rounded-xl border border-emerald-500/30 bg-emerald-50 px-4 py-3 text-xs sm:text-sm text-emerald-800 font-sans">
+                Thank you! Your inquiry has been sent. We will get back to you shortly.
+              </div>
+            )}
+
             <button
               type="submit"
               className="w-full py-4 px-8 rounded-full bg-[#111111] text-white hover:bg-[#B8860B] transition-colors font-sans text-xs tracking-[0.25em] uppercase font-semibold flex items-center justify-center gap-3 shadow-lg cursor-pointer"
             >
-              <span>SEND INQUIRY VIA WHATSAPP</span>
+              <span>SEND</span>
               <FaPaperPlane size={12} />
             </button>
           </form>

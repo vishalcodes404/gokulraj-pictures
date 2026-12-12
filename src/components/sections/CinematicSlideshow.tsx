@@ -1,65 +1,18 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-
-// Ordered showcase photos — pure visual storytelling, no words on slides
-const SHOOT_SLIDES = [
-  {
-    id: 'slide-1',
-    src: '/images/slideshow/01.jpg?v=3',
-    alt: 'Gokulraj Pictures Showcase 1',
-  },
-  {
-    id: 'slide-2',
-    src: '/images/slideshow/02.jpg?v=3',
-    alt: 'Gokulraj Pictures Showcase 2',
-  },
-  {
-    id: 'slide-3',
-    src: '/images/slideshow/03.jpg?v=3',
-    alt: 'Gokulraj Pictures Showcase 3',
-  },
-  {
-    id: 'slide-4',
-    src: '/images/slideshow/04.jpg?v=3',
-    alt: 'Gokulraj Pictures Showcase 4',
-  },
-  {
-    id: 'slide-5',
-    src: '/images/slideshow/05.jpg?v=3',
-    alt: 'Gokulraj Pictures Showcase 5',
-  },
-  {
-    id: 'slide-6',
-    src: '/images/slideshow/06.jpg?v=3',
-    alt: 'Gokulraj Pictures Showcase 6',
-  },
-  {
-    id: 'slide-7',
-    src: '/images/slideshow/07.jpg?v=3',
-    alt: 'Gokulraj Pictures Showcase 7',
-  },
-  {
-    id: 'slide-8',
-    src: '/images/slideshow/08.jpg?v=3',
-    alt: 'Gokulraj Pictures Showcase 8',
-  },
-  {
-    id: 'slide-9',
-    src: '/images/slideshow/09.jpg?v=3',
-    alt: 'Gokulraj Pictures Showcase 9',
-  },
-  {
-    id: 'slide-10',
-    src: '/images/slideshow/10.jpg?v=3',
-    alt: 'Gokulraj Pictures Showcase 10',
-  },
-];
-
-// Duplicate slides twice to ensure a seamless infinite scrolling loop
-const MARQUEE_SLIDES = [...SHOOT_SLIDES, ...SHOOT_SLIDES];
+import { useEffect, useRef, useState } from 'react';
+import { DEFAULT_SITE_DATA, getSiteData, subscribeStore, type SlideshowPhoto } from '@/src/lib/siteStore';
 
 export default function CinematicSlideshow() {
+  const [slides, setSlides] = useState<SlideshowPhoto[]>(DEFAULT_SITE_DATA.slideshowPhotos);
+
+  useEffect(() => {
+    const sync = () => setSlides(getSiteData().slideshowPhotos);
+    sync();
+    return subscribeStore(sync);
+  }, []);
+
+  const marqueeSlides = slides.length > 0 ? [...slides, ...slides] : [];
   const sectionRef = useRef<HTMLElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -115,7 +68,9 @@ export default function CinematicSlideshow() {
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
     };
-  }, []);
+  }, [marqueeSlides.length]);
+
+  if (marqueeSlides.length === 0) return null;
 
   return (
     <section
@@ -133,7 +88,7 @@ export default function CinematicSlideshow() {
           ref={trackRef}
           className="flex gap-3 sm:gap-4 md:gap-5 w-max py-2"
         >
-          {MARQUEE_SLIDES.map((slide, index) => (
+          {marqueeSlides.map((slide, index) => (
             <div
               key={`${slide.id}-${index}`}
               className="relative flex-shrink-0 w-[240px] sm:w-[280px] md:w-[320px] lg:w-[340px] h-[380px] sm:h-[440px] md:h-[500px] lg:h-[520px] rounded-xl sm:rounded-2xl overflow-hidden bg-black/5 shadow-md hover:shadow-xl transition-transform duration-500 hover:-translate-y-1.5 cursor-pointer"

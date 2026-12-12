@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import {
   FaArrowRight,
@@ -9,75 +9,27 @@ import {
   FaWhatsapp,
   FaChevronDown,
 } from 'react-icons/fa';
+import {
+  DEFAULT_SITE_DATA,
+  getSiteData,
+  subscribeStore,
+  type StudioCategoryItem,
+} from '@/src/lib/siteStore';
 
-// Strict 3 categories: ONLY Model Shoot, Baby Shoot, and Commercial Shoot
-export interface StudioCategory {
-  id: 'model-shoot' | 'baby-shoot' | 'commercial-shoot';
-  number: string;
-  title: string;
-  categoryName: string;
-  tagline: string;
-  description: string;
-  pictures: {
-    url: string;
-  }[];
-}
-
-const STUDIO_CATEGORIES_DATA: StudioCategory[] = [
-  {
-    id: 'model-shoot',
-    number: '01',
-    title: 'MODEL SHOOT CATEGORY',
-    categoryName: 'Model Shoot',
-    tagline: 'High-Fashion Portfolios, Editorial Lookbooks & Agency Tests',
-    description:
-      'Engineered for agency-standard modeling portfolios, couture fashion campaigns, and beauty editorial tests with dedicated vanity suites and controlled studio lighting.',
-    pictures: [
-      { url: '/images/studio/model-1.jpg' },
-      { url: '/images/studio/model-2.jpg' },
-      { url: '/images/portfolio/fashion.png' },
-      { url: '/images/gallery/5.jpg' },
-      { url: '/images/gallery/14.jpg' },
-      { url: '/images/gallery/22.jpg' },
-    ],
-  },
-  {
-    id: 'baby-shoot',
-    number: '02',
-    title: 'BABY SHOOT CATEGORY',
-    categoryName: 'Baby Shoot',
-    tagline: 'Newborn Fine Art, 1st Birthday Cake Smash & Milestone Memories',
-    description:
-      'A sterilized, temperature-controlled nursery-grade environment crafted specifically for the comfort and safety of babies and mothers with gentle baby-safe lighting.',
-    pictures: [
-      { url: '/images/studio/baby-1.jpg' },
-      { url: '/images/studio/baby-2.jpg' },
-      { url: '/images/portfolio/baby.png' },
-      { url: '/images/gallery/3.jpg' },
-      { url: '/images/gallery/13.jpg' },
-    ],
-  },
-  {
-    id: 'commercial-shoot',
-    number: '03',
-    title: 'COMMERCIAL SHOOT CATEGORY',
-    categoryName: 'Commercial Shoot',
-    tagline: 'Luxury Product Advertising, Cosmetics, FMCG & E-Commerce',
-    description:
-      'Built for commercial brands, advertising agencies, and luxury products requiring millimeter-level precision, dynamic set staging, and calibrated color accuracy.',
-    pictures: [
-      { url: '/images/studio/commercial-1.jpg' },
-      { url: '/images/studio/commercial-2.jpg' },
-      { url: '/images/portfolio/commercial.png' },
-      { url: '/images/gallery/8.jpg' },
-      { url: '/images/gallery/18.jpg' },
-    ],
-  },
-];
+export type StudioCategory = StudioCategoryItem;
 
 export default function StudioSpace() {
-  // Category tabs: 'all' | 'model-shoot' | 'baby-shoot' | 'commercial-shoot'
+  const [studioCategories, setStudioCategories] = useState<StudioCategoryItem[]>(
+    DEFAULT_SITE_DATA.studioCategories
+  );
+  // Category tabs: 'all' | category.id
   const [activeCategory, setActiveCategory] = useState<string>('all');
+
+  useEffect(() => {
+    const sync = () => setStudioCategories(getSiteData().studioCategories);
+    sync();
+    return subscribeStore(sync);
+  }, []);
 
   // Lightbox picture modal
   const [activeLightboxImage, setActiveLightboxImage] = useState<{
@@ -88,8 +40,8 @@ export default function StudioSpace() {
   // Filter categories
   const displayedCategories =
     activeCategory === 'all'
-      ? STUDIO_CATEGORIES_DATA
-      : STUDIO_CATEGORIES_DATA.filter((cat) => cat.id === activeCategory);
+      ? studioCategories
+      : studioCategories.filter((cat) => cat.id === activeCategory);
 
   return (
     <div className="w-full bg-white text-[#111111] pt-[100px] sm:pt-[120px] pb-24">
@@ -125,10 +77,12 @@ export default function StudioSpace() {
               onChange={(e) => setActiveCategory(e.target.value)}
               className="w-full appearance-none bg-white text-[#111111] border-2 border-[#111111]/20 focus:border-[#B8860B] rounded-2xl py-3.5 pl-5 pr-11 text-xs font-sans tracking-[0.12em] uppercase font-semibold shadow-sm focus:outline-none transition-all cursor-pointer text-left"
             >
-              <option value="all">✦ ALL SPACES (SHOW ALL 3)</option>
-              <option value="model-shoot">01 • MODEL SHOOT CATEGORY</option>
-              <option value="baby-shoot">02 • BABY SHOOT CATEGORY</option>
-              <option value="commercial-shoot">03 • COMMERCIAL SHOOT CATEGORY</option>
+              <option value="all">✦ ALL SPACES (SHOW ALL {studioCategories.length})</option>
+              {studioCategories.map((cat) => (
+                <option key={cat.id} value={cat.id}>
+                  {cat.number} • {cat.title}
+                </option>
+              ))}
             </select>
             <div className="absolute right-4 pointer-events-none text-[#B8860B]">
               <FaChevronDown size={13} />
@@ -149,38 +103,19 @@ export default function StudioSpace() {
             All Spaces
           </button>
 
-          <button
-            onClick={() => setActiveCategory('model-shoot')}
-            className={`px-5 py-2.5 rounded-full text-xs font-sans tracking-[0.18em] uppercase font-semibold transition-all cursor-pointer ${
-              activeCategory === 'model-shoot'
-                ? 'bg-[#111111] text-white shadow-md'
-                : 'bg-[#FAFAFA] text-[#666666] border border-black/10 hover:border-[#B8860B] hover:text-[#111111]'
-            }`}
-          >
-            Model Shoot Category
-          </button>
-
-          <button
-            onClick={() => setActiveCategory('baby-shoot')}
-            className={`px-5 py-2.5 rounded-full text-xs font-sans tracking-[0.18em] uppercase font-semibold transition-all cursor-pointer ${
-              activeCategory === 'baby-shoot'
-                ? 'bg-[#111111] text-white shadow-md'
-                : 'bg-[#FAFAFA] text-[#666666] border border-black/10 hover:border-[#B8860B] hover:text-[#111111]'
-            }`}
-          >
-            Baby Shoot Category
-          </button>
-
-          <button
-            onClick={() => setActiveCategory('commercial-shoot')}
-            className={`px-5 py-2.5 rounded-full text-xs font-sans tracking-[0.18em] uppercase font-semibold transition-all cursor-pointer ${
-              activeCategory === 'commercial-shoot'
-                ? 'bg-[#111111] text-white shadow-md'
-                : 'bg-[#FAFAFA] text-[#666666] border border-black/10 hover:border-[#B8860B] hover:text-[#111111]'
-            }`}
-          >
-            Commercial Shoot Category
-          </button>
+          {studioCategories.map((cat) => (
+            <button
+              key={cat.id}
+              onClick={() => setActiveCategory(cat.id)}
+              className={`px-5 py-2.5 rounded-full text-xs font-sans tracking-[0.18em] uppercase font-semibold transition-all cursor-pointer ${
+                activeCategory === cat.id
+                  ? 'bg-[#111111] text-white shadow-md'
+                  : 'bg-[#FAFAFA] text-[#666666] border border-black/10 hover:border-[#B8860B] hover:text-[#111111]'
+              }`}
+            >
+              {cat.title}
+            </button>
+          ))}
         </div>
       </section>
 

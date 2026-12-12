@@ -20,304 +20,33 @@ import {
   FaChevronDown,
 } from 'react-icons/fa';
 
+import {
+  DEFAULT_SITE_DATA,
+  getSiteData,
+  subscribeStore,
+  type CoupleItem,
+  type FilmItem,
+  type ReelItem,
+  type WorkCategory,
+} from '@/src/lib/siteStore';
+
 // Couple Photos and Metadata
-export interface Couple {
-  id: string;
-  slug: string;
-  names: string;
-  tagline: string;
-  venue: string;
-  location: string;
-  date: string;
-  coverImage: string;
-  story: string;
-  photoCount: number;
-  ceremonies: {
-    id: string;
-    label: string;
-  }[];
-  photos: {
-    url: string;
-    caption: string;
-    ceremony: string;
-    aspect?: 'tall' | 'wide' | 'square';
-  }[];
-}
+export type Couple = CoupleItem;
 
-const COUPLES_DATA: Couple[] = [
-  {
-    id: 'dharan-sree',
-    slug: 'dharan-sree',
-    names: 'Dharan & Sree',
-    tagline: 'A Sacred Kongu & Madhwa Heritage Celebration',
-    venue: 'The Heritage Courtyard & Mandapam',
-    location: 'Coimbatore, Tamil Nadu',
-    date: 'November 2025',
-    coverImage: '/images/couples/dharan-sree-1.jpg',
-    story:
-      'Dharan and Sree’s celebration was an heirloom masterclass in South Indian heritage. From the sacred Vedic rituals of the Muhurtham bathed in early morning sun, to vibrant marigold laughter during the Haldi, and an opulent royal emerald reception with timeless candlelit elegance.',
-    photoCount: 6,
-    ceremonies: [
-      { id: 'all', label: 'All Photos' },
-      { id: 'muhurtham', label: 'Muhurtham' },
-      { id: 'reception', label: 'Reception' },
-      { id: 'haldi', label: 'Haldi & Joy' },
-    ],
-    photos: [
-      {
-        url: '/images/couples/dharan-sree-1.jpg',
-        caption: 'Sacred Muhurtham Vows under the Carved Floral Mandap',
-        ceremony: 'muhurtham',
-        aspect: 'wide',
-      },
-      {
-        url: '/images/couples/dharan-sree-2.jpg',
-        caption: 'Royal Emerald Velvet & Black Bandhgala Reception Look',
-        ceremony: 'reception',
-        aspect: 'tall',
-      },
-      {
-        url: '/images/couples/dharan-sree-3.jpg',
-        caption: 'Joyful Turmeric & Marigold Petal Showers at Haldi',
-        ceremony: 'haldi',
-        aspect: 'wide',
-      },
-      {
-        url: '/images/portfolio/wedding-1.png',
-        caption: 'Fine-Art Bridal Portrait in Gold Kanchipuram Weaves',
-        ceremony: 'muhurtham',
-        aspect: 'tall',
-      },
-      {
-        url: '/images/gallery/1.jpg',
-        caption: 'Traditional Vedic Rituals & Sacred Blessings',
-        ceremony: 'muhurtham',
-        aspect: 'tall',
-      },
-      {
-        url: '/images/gallery/10.jpg',
-        caption: 'Unscripted Candid Smiles & Shared Laughter',
-        ceremony: 'haldi',
-        aspect: 'wide',
-      },
-    ],
-  },
-  {
-    id: 'arun-divya',
-    slug: 'arun-divya',
-    names: 'Arun & Divya',
-    tagline: 'Coastal Sunset Romance & Sacred Mangalyam',
-    venue: 'Heritage Beachfront Resort & Temples',
-    location: 'Mahabalipuram & Coimbatore',
-    date: 'January 2026',
-    coverImage: '/images/couples/arun-divya-1.jpg',
-    story:
-      'A poetic journey starting with a serene golden hour shoot on coastal sands where gentle ocean breezes lifted the veil, leading into a sacred and emotional Mangalyam ceremony illuminated by traditional brass lamps and the warmth of loved ones.',
-    photoCount: 6,
-    ceremonies: [
-      { id: 'all', label: 'All Photos' },
-      { id: 'pre-wedding', label: 'Coastal Pre-Wedding' },
-      { id: 'muhurtham', label: 'Sacred Mangalyam' },
-    ],
-    photos: [
-      {
-        url: '/images/couples/arun-divya-1.jpg',
-        caption: 'Golden Hour Forehead Kiss by the Whispering Ocean',
-        ceremony: 'pre-wedding',
-        aspect: 'wide',
-      },
-      {
-        url: '/images/couples/arun-divya-2.jpg',
-        caption: 'Tying the Sacred Mangalsutra / Thali by the Sacred Homam',
-        ceremony: 'muhurtham',
-        aspect: 'wide',
-      },
-      {
-        url: '/images/portfolio/prewedding.png',
-        caption: 'Sunset Silhouette by Heritage Coastal Pillars',
-        ceremony: 'pre-wedding',
-        aspect: 'tall',
-      },
-      {
-        url: '/images/gallery/7.jpg',
-        caption: 'Heritage Architecture & Intimate Couple Portraits',
-        ceremony: 'pre-wedding',
-        aspect: 'tall',
-      },
-      {
-        url: '/images/gallery/16.jpg',
-        caption: 'Golden Hour Sun Flare & Gentle Emotion',
-        ceremony: 'pre-wedding',
-        aspect: 'wide',
-      },
-      {
-        url: '/images/gallery/23.jpg',
-        caption: 'Timeless Coastal Vows and Soft Footprints',
-        ceremony: 'pre-wedding',
-        aspect: 'wide',
-      },
-    ],
-  },
-  {
-    id: 'vikram-meera',
-    slug: 'vikram-meera',
-    names: 'Vikram & Meera',
-    tagline: 'Palace Heritage Grandeur & High-Energy Sangeet',
-    venue: 'The Grand Palace Heritage Grounds',
-    location: 'Bangalore & Coimbatore',
-    date: 'December 2025',
-    coverImage: '/images/couples/vikram-meera-1.jpg',
-    story:
-      'Regal architecture meets contemporary luxury. Vikram and Meera celebrated their union in an ornate palace with carved stone arches, followed by an electrifying Sangeet night filled with cold fire pyrotechnics, dance routines, and boundless joy.',
-    photoCount: 6,
-    ceremonies: [
-      { id: 'all', label: 'All Photos' },
-      { id: 'palace-portraits', label: 'Palace Portraits' },
-      { id: 'sangeet', label: 'Sangeet & Dance' },
-    ],
-    photos: [
-      {
-        url: '/images/couples/vikram-meera-1.jpg',
-        caption: 'Royal Archway Portrait in Crimson Red & Champagne Sherwani',
-        ceremony: 'palace-portraits',
-        aspect: 'wide',
-      },
-      {
-        url: '/images/couples/vikram-meera-2.jpg',
-        caption: 'Electrifying Sangeet Dance with Cold Pyro Fountains',
-        ceremony: 'sangeet',
-        aspect: 'wide',
-      },
-      {
-        url: '/images/portfolio/candid.png',
-        caption: 'Candid Joy in the Royal Ballrooms',
-        ceremony: 'palace-portraits',
-        aspect: 'tall',
-      },
-      {
-        url: '/images/gallery/2.jpg',
-        caption: 'Heritage Celebration & Intricate Temple Backdrop',
-        ceremony: 'palace-portraits',
-        aspect: 'wide',
-      },
-      {
-        url: '/images/gallery/19.jpg',
-        caption: 'Traditional Palace Nuptials & Sacred Chants',
-        ceremony: 'palace-portraits',
-        aspect: 'tall',
-      },
-      {
-        url: '/images/gallery/20.jpg',
-        caption: 'Unscripted Euphoria on the Dance Floor',
-        ceremony: 'sangeet',
-        aspect: 'wide',
-      },
-    ],
-  },
-];
-
-// 3 Cinematic Films
-const FEATURED_FILMS = [
-  {
-    id: 'film-1',
-    title: 'The Royal Union of Dharan & Sree',
-    subtitle: 'A Sacred Kongu & Madhwa Wedding Documentary',
-    category: 'Cinematic Documentary',
-    duration: '14:20 MINS',
-    date: 'November 2025',
-    location: 'Coimbatore, Tamil Nadu',
-    thumbnail: '/images/different-banner/video-1.jpg',
-    videoUrl: '/videos/demo-film.mp4',
-    youtubeUrl: 'https://youtu.be/U9nx43Idn7g?si=fBzUUFHoarskwN59',
-    tag: 'Full Wedding Film',
-    description:
-      'Witness the timeless love of Dharan & Sree in this 4K cinematic film capturing the sacred rituals, emotional father-daughter moments, and the golden evening reception.',
-  },
-  {
-    id: 'film-2',
-    title: 'Kongu Wedding Highlights — Mahesh & Poornika',
-    subtitle: 'A Celebration of Vibrant Culture and Heritage',
-    category: 'Wedding Highlights',
-    duration: '08:45 MINS',
-    date: 'October 2025',
-    location: 'Kongu Heritage Mandapam',
-    thumbnail: '/images/different-banner/video-2.jpg',
-    videoUrl: '/videos/demo-film.mp4',
-    youtubeUrl: 'https://youtu.be/aGjQG7xfjrA?si=7Xh0cVPVqEuj6Fbf',
-    tag: 'Cinematic Highlights',
-    description:
-      'A dynamic showcase of emotion, high-energy family dance performances, and traditional rituals filmed with cinematic prime lenses and gimbal fluidity.',
-  },
-  {
-    id: 'film-3',
-    title: 'Trichy Madhwa Brahmin Wedding — Heritage Film',
-    subtitle: 'Centuries-Old Traditions Preserved in 4K Motion',
-    category: 'Traditional Heritage',
-    duration: '11:15 MINS',
-    date: 'September 2025',
-    location: 'Trichy, Tamil Nadu',
-    thumbnail: '/images/different-banner/video-3.jpg',
-    videoUrl: '/videos/demo-film.mp4',
-    youtubeUrl: 'https://youtu.be/-4rvc4B4Mmk?si=cTJhsoJrfbKRD8v0',
-    tag: 'Traditional Film',
-    description:
-      'An intimate look into sacred homams, rhythmic nadaswaram melodies, and the touching Kanyadaan ceremony that touched every heart in attendance.',
-  },
-];
-
-// Reels Section (9:16 Vertical format)
-const REELS_DATA = [
-  {
-    id: 'reel-1',
-    title: 'The Sabyasachi Bride Reveal',
-    couple: 'Dharan & Sree',
-    views: '248K',
-    likes: '28.4K',
-    audio: 'Kadhale Kadhale (Fine-Art Edit)',
-    thumbnail: '/images/reels/reel-1.jpg',
-    embedUrl: 'https://www.instagram.com/reel/DgLD7YpziJT/embed/',
-    instagramUrl: 'https://www.instagram.com/reel/DgLD7YpziJT/?gwpx=MXZ2NmdpaDY4bHc2dQ==',
-  },
-  {
-    id: 'reel-2',
-    title: 'Slow-Mo Varmala & Rose Petals Shower',
-    couple: 'Arun & Divya',
-    views: '310K',
-    likes: '36.1K',
-    audio: 'Aagaasatha (Acoustic Strings)',
-    thumbnail: '/images/reels/reel-2.jpg',
-    embedUrl: 'https://www.instagram.com/reel/DeNTOw_Twjt/embed/',
-    instagramUrl: 'https://www.instagram.com/reel/DeNTOw_Twjt/?avpt=MXQ5dXB6cHYwMXRqMg==',
-  },
-  {
-    id: 'reel-3',
-    title: 'High-Energy Baarat Entrance Dance',
-    couple: 'Vikram & Meera',
-    views: '185K',
-    likes: '19.8K',
-    audio: 'Dheera Dheera (Live Dhol Beat)',
-    thumbnail: '/images/reels/reel-3.jpg',
-    embedUrl: 'https://www.instagram.com/reel/DbszYbHzbhr/embed/',
-    instagramUrl: 'https://www.instagram.com/reel/DbszYbHzbhr/?fqnt=MTZ1dWttZDE5bzRhbQ==',
-  },
-  {
-    id: 'reel-4',
-    title: 'Haldi Splashes & Pure Joyous Laughter',
-    couple: 'Dharan & Sree',
-    views: '420K',
-    likes: '52.3K',
-    audio: 'Chellamma (Wedding Euphoria)',
-    thumbnail: '/images/reels/reel-4.jpg',
-    embedUrl: 'https://www.instagram.com/reel/DghsEz4yQJT/embed/',
-    instagramUrl: 'https://www.instagram.com/reel/DghsEz4yQJT/?evlk=MWxxMjVsaG0xODJvbw==',
-  },
-];
+const COUPLES_DATA: Couple[] = DEFAULT_SITE_DATA.couples;
+const FEATURED_FILMS: FilmItem[] = DEFAULT_SITE_DATA.films;
+const REELS_DATA: ReelItem[] = DEFAULT_SITE_DATA.reels;
 
 export default function OurWork() {
-  // Navigation tabs: 'all' | 'couples' | 'films'
-  const [activeTab, setActiveTab] = useState<'all' | 'couples' | 'films'>('all');
+  const [couples, setCouples] = useState<Couple[]>(COUPLES_DATA);
+  const [films, setFilms] = useState<FilmItem[]>(FEATURED_FILMS);
+  const [reels, setReels] = useState<ReelItem[]>(REELS_DATA);
+  const [workCategories, setWorkCategories] = useState<WorkCategory[]>(DEFAULT_SITE_DATA.workCategories);
 
-  // Currently opened couple album ('dharan-sree' | 'arun-divya' | 'vikram-meera' | null)
+  // Navigation tabs: 'all' | 'couples' | 'films' | custom category
+  const [activeTab, setActiveTab] = useState<string>('all');
+
+  // Currently opened couple album
   const [selectedCouple, setSelectedCouple] = useState<Couple | null>(null);
 
   // Filter inside the couple album
@@ -327,26 +56,41 @@ export default function OurWork() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   // Video modal state
-  const [activeVideo, setActiveVideo] = useState<(typeof FEATURED_FILMS)[0] | null>(null);
+  const [activeVideo, setActiveVideo] = useState<FilmItem | null>(null);
   const [isMuted, setIsMuted] = useState(false);
 
-  // Sync with URL query on mount if present
+  // Sync with shared demo store & URL query
   useEffect(() => {
+    const sync = () => {
+      const data = getSiteData();
+      setCouples(data.couples);
+      setFilms(data.films);
+      setReels(data.reels);
+      setWorkCategories(data.workCategories);
+      setSelectedCouple((prev) =>
+        prev ? data.couples.find((c) => c.id === prev.id) || null : null
+      );
+    };
+    sync();
+    const unsub = subscribeStore(sync);
+
     if (typeof window !== 'undefined') {
+      const data = getSiteData();
       const params = new URLSearchParams(window.location.search);
       const coupleParam = params.get('couple');
       if (coupleParam) {
-        const found = COUPLES_DATA.find((c) => c.slug === coupleParam);
+        const found = data.couples.find((c) => c.slug === coupleParam);
         if (found) {
           setSelectedCouple(found);
           setActiveTab('couples');
         }
       }
       const categoryParam = params.get('category');
-      if (categoryParam === 'couples' || categoryParam === 'films') {
+      if (categoryParam) {
         setActiveTab(categoryParam);
       }
     }
+    return unsub;
   }, []);
 
   // Handler to open couple album
@@ -418,7 +162,7 @@ export default function OurWork() {
                   setSelectedCouple(null);
                 } else if (val.startsWith('couple:')) {
                   const cId = val.replace('couple:', '');
-                  const c = COUPLES_DATA.find((item) => item.id === cId);
+                  const c = couples.find((item) => item.id === cId);
                   if (c) {
                     setActiveTab('couples');
                     setSelectedCouple(c);
@@ -431,10 +175,12 @@ export default function OurWork() {
               className="w-full appearance-none bg-white text-[#111111] border-2 border-[#111111]/20 focus:border-[#B8860B] rounded-2xl py-3.5 pl-5 pr-11 text-xs font-sans tracking-[0.12em] uppercase font-semibold shadow-sm focus:outline-none transition-all cursor-pointer text-left"
             >
               <option value="all">✦ ALL WORK (SHOW ALL)</option>
-              <option value="couples">01 • OUR COUPLES (ALL 3)</option>
-              <option value="couple:dharan-sree">&nbsp;&nbsp;&nbsp;↳ Dharan &amp; Sree (Kongu &amp; Madhwa)</option>
-              <option value="couple:arun-divya">&nbsp;&nbsp;&nbsp;↳ Arun &amp; Divya (Ooty Highlands)</option>
-              <option value="couple:vikram-meera">&nbsp;&nbsp;&nbsp;↳ Vikram &amp; Meera (Chettinad Palace)</option>
+              <option value="couples">01 • OUR COUPLES (ALL {couples.length})</option>
+              {couples.map((c) => (
+                <option key={c.id} value={`couple:${c.id}`}>
+                  &nbsp;&nbsp;&nbsp;↳ {c.names} ({c.location})
+                </option>
+              ))}
               <option value="films">02 • CINEMATIC FILMS &amp; REELS</option>
             </select>
             <div className="absolute right-4 pointer-events-none text-[#B8860B]">
@@ -445,47 +191,28 @@ export default function OurWork() {
 
         {/* Desktop: Top Category Tabs Switcher */}
         <div className="hidden sm:flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-10">
-          <button
-            onClick={() => {
-              setActiveTab('all');
-              setSelectedCouple(null);
-            }}
-            className={`px-6 py-2.5 rounded-full text-xs font-sans tracking-[0.2em] uppercase font-semibold transition-all cursor-pointer ${
-              activeTab === 'all' && !selectedCouple
-                ? 'bg-[#111111] text-white shadow-md'
-                : 'bg-[#FAFAFA] text-[#666666] border border-black/10 hover:border-[#B8860B] hover:text-[#111111]'
-            }`}
-          >
-            All Work
-          </button>
-
-          <button
-            onClick={() => {
-              setActiveTab('couples');
-              setSelectedCouple(null);
-            }}
-            className={`px-6 py-2.5 rounded-full text-xs font-sans tracking-[0.2em] uppercase font-semibold transition-all cursor-pointer ${
-              activeTab === 'couples' || selectedCouple
-                ? 'bg-[#111111] text-white shadow-md'
-                : 'bg-[#FAFAFA] text-[#666666] border border-black/10 hover:border-[#B8860B] hover:text-[#111111]'
-            }`}
-          >
-            Our Couples
-          </button>
-
-          <button
-            onClick={() => {
-              setActiveTab('films');
-              setSelectedCouple(null);
-            }}
-            className={`px-6 py-2.5 rounded-full text-xs font-sans tracking-[0.2em] uppercase font-semibold transition-all cursor-pointer ${
-              activeTab === 'films' && !selectedCouple
-                ? 'bg-[#111111] text-white shadow-md'
-                : 'bg-[#FAFAFA] text-[#666666] border border-black/10 hover:border-[#B8860B] hover:text-[#111111]'
-            }`}
-          >
-            Films &amp; Reels
-          </button>
+          {workCategories.map((cat) => {
+            const isSelected =
+              cat.id === 'couples'
+                ? activeTab === 'couples' || Boolean(selectedCouple)
+                : activeTab === cat.id && !selectedCouple;
+            return (
+              <button
+                key={cat.id}
+                onClick={() => {
+                  setActiveTab(cat.id);
+                  setSelectedCouple(null);
+                }}
+                className={`px-6 py-2.5 rounded-full text-xs font-sans tracking-[0.2em] uppercase font-semibold transition-all cursor-pointer ${
+                  isSelected
+                    ? 'bg-[#111111] text-white shadow-md'
+                    : 'bg-[#FAFAFA] text-[#666666] border border-black/10 hover:border-[#B8860B] hover:text-[#111111]'
+                }`}
+              >
+                {cat.label}
+              </button>
+            );
+          })}
         </div>
       </section>
 
@@ -670,7 +397,7 @@ export default function OurWork() {
                   <span className="text-xs font-sans tracking-[0.2em] uppercase text-[#888888]">
                     Explore Other Couples:
                   </span>
-                  {COUPLES_DATA.filter((c) => c.id !== selectedCouple.id).map((c) => (
+                  {couples.filter((c) => c.id !== selectedCouple.id).map((c) => (
                     <button
                       key={c.id}
                       onClick={() => handleOpenCouple(c)}
@@ -685,7 +412,7 @@ export default function OurWork() {
           ) : (
             /* VIEW B: ALL 3 COUPLE CARDS ("three couple like dharan & sree if user tap and goes in then their photo should be there") */
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {COUPLES_DATA.map((couple, idx) => (
+              {couples.map((couple, idx) => (
                 <div
                   key={couple.id}
                   onClick={() => handleOpenCouple(couple)}
@@ -777,7 +504,7 @@ export default function OurWork() {
 
           {/* 3 Featured Videos Grid ("in films category add three videos") */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20">
-            {FEATURED_FILMS.map((film, idx) => (
+            {films.map((film, idx) => (
               <div
                 key={film.id}
                 className="group flex flex-col justify-between rounded-3xl overflow-hidden bg-[#FAFAFA] border border-black/10 shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-1.5"
@@ -898,7 +625,7 @@ export default function OurWork() {
 
             {/* 4 Vertical Reel Cards Grid */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-              {REELS_DATA.map((reel) => (
+              {reels.map((reel) => (
                 <a
                   key={reel.id}
                   href={reel.instagramUrl}
