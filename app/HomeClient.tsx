@@ -19,6 +19,8 @@ import EditorialHeader from '@/src/components/sections/EditorialHeader';
 import DifferentBannerSection from '@/src/components/sections/DifferentBannerSection';
 import CinematicSlideshow from '@/src/components/sections/CinematicSlideshow';
 import { DEFAULT_SITE_DATA, getSiteData, subscribeStore, type SiteData } from '@/src/lib/siteStore';
+import { useResolvedMediaUrl } from '@/src/lib/mediaDb';
+import { ResolvedImg } from '@/src/components/ui/ResolvedMedia';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -55,6 +57,7 @@ export default function HomeClient() {
   const [isLoading, setIsLoading] = useState(() => !hasShownIntro);
   const [soundOn, setSoundOn] = useState(false);
   const [siteData, setSiteData] = useState<SiteData>(DEFAULT_SITE_DATA);
+  const resolvedHeroVideoUrl = useResolvedMediaUrl(siteData.heroVideoUrl);
 
   useEffect(() => {
     const sync = () => setSiteData(getSiteData());
@@ -166,10 +169,10 @@ export default function HomeClient() {
         >
           {/* Background Cinematic Video (video only, no fallback poster image) */}
           <div className="absolute inset-0 z-0 overflow-hidden bg-[#050505]">
-            {siteData.heroVideoUrl && (
+            {resolvedHeroVideoUrl && (
               <video
                 ref={heroVideoRef}
-                src={siteData.heroVideoUrl}
+                src={resolvedHeroVideoUrl}
                 autoPlay
                 loop
                 muted={!soundOn}
@@ -273,13 +276,10 @@ export default function HomeClient() {
             {siteData.vision.image && (
               <div className="lg:col-span-5 reveal-item w-full">
                 <div className="relative aspect-[4/5] sm:aspect-[3/4] lg:aspect-[4/5] w-full rounded-2xl overflow-hidden border border-black/10 shadow-xl group">
-                  <Image
+                  <ResolvedImg
                     src={siteData.vision.image}
                     alt="Royal Indian Wedding Photography by Gokulraj Pictures"
-                    fill
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-1000 ease-out"
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    unoptimized
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-1000 ease-out"
                   />
                 </div>
               </div>
@@ -323,13 +323,10 @@ export default function HomeClient() {
                   {/* Image */}
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-gray-100">
                     {couple.coverImage && (
-                      <Image
+                      <ResolvedImg
                         src={couple.coverImage}
                         alt={couple.names}
-                        fill
-                        className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                        unoptimized
+                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                       />
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
@@ -412,13 +409,10 @@ export default function HomeClient() {
                   {/* Image */}
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-gray-100">
                     {studio.image && (
-                      <Image
+                      <ResolvedImg
                         src={studio.image}
                         alt={studio.title}
-                        fill
-                        className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                        unoptimized
+                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                       />
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-50 group-hover:opacity-30 transition-opacity" />

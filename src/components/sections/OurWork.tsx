@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Image from 'next/image';
 import {
   FaHeart,
   FaPlay,
@@ -29,6 +28,8 @@ import {
   type ReelItem,
   type WorkCategory,
 } from '@/src/lib/siteStore';
+import { useResolvedMediaUrl } from '@/src/lib/mediaDb';
+import { ResolvedImg } from '@/src/components/ui/ResolvedMedia';
 
 // Couple Photos and Metadata
 export type Couple = CoupleItem;
@@ -58,6 +59,7 @@ export default function OurWork() {
   // Video modal state
   const [activeVideo, setActiveVideo] = useState<FilmItem | null>(null);
   const [isMuted, setIsMuted] = useState(false);
+  const resolvedActiveVideoUrl = useResolvedMediaUrl(activeVideo?.videoUrl || '');
 
   // Sync with shared demo store & URL query
   useEffect(() => {
@@ -349,12 +351,10 @@ export default function OurWork() {
                     onClick={() => setLightboxIndex(idx)}
                     className="group relative rounded-xl sm:rounded-2xl overflow-hidden bg-black border border-black/10 shadow-sm hover:shadow-2xl transition-all duration-500 cursor-pointer min-h-[200px] sm:min-h-[360px] flex flex-col justify-end"
                   >
-                    <Image
+                    <ResolvedImg
                       src={photo.url}
                       alt={photo.caption}
-                      fill
-                      className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-                      sizes="(max-width: 640px) 50vw, (max-width: 1200px) 50vw, 33vw"
+                      className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                     />
 
                     {/* Gradient overlay */}
@@ -420,12 +420,10 @@ export default function OurWork() {
                 >
                   {/* Image Container with 4:3 Aspect */}
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-black">
-                    <Image
+                    <ResolvedImg
                       src={couple.coverImage}
                       alt={couple.names}
-                      fill
-                      className="object-cover object-center group-hover:scale-108 transition-transform duration-700 ease-out"
-                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-108 transition-transform duration-700 ease-out"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
 
@@ -515,12 +513,10 @@ export default function OurWork() {
                   className="relative aspect-video w-full overflow-hidden bg-black cursor-pointer"
                   aria-label={`Watch ${film.title}`}
                 >
-                  <Image
+                  <ResolvedImg
                     src={film.thumbnail}
                     alt={film.title}
-                    fill
-                    className="object-cover object-center group-hover:scale-106 transition-transform duration-700 ease-out"
-                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-106 transition-transform duration-700 ease-out"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-75 group-hover:opacity-60 transition-opacity" />
 
@@ -634,12 +630,10 @@ export default function OurWork() {
                   aria-label={`Watch ${reel.title} on Instagram`}
                   className="group relative rounded-2xl sm:rounded-3xl overflow-hidden bg-black border border-black/10 shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-1.5 cursor-pointer flex flex-col justify-end aspect-[9/16]"
                 >
-                  <Image
+                  <ResolvedImg
                     src={reel.thumbnail}
                     alt={reel.title}
-                    fill
-                    className="object-cover object-center group-hover:scale-108 transition-transform duration-700 ease-out"
-                    sizes="(max-width: 768px) 50vw, 25vw"
+                    className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-108 transition-transform duration-700 ease-out"
                   />
 
                   {/* Center Play Icon */}
@@ -697,14 +691,11 @@ export default function OurWork() {
             </button>
 
             {/* Current Image */}
-            <div className="relative w-full h-full">
-              <Image
+            <div className="relative w-full h-full flex items-center justify-center">
+              <ResolvedImg
                 src={currentPhotos[lightboxIndex].url}
                 alt={currentPhotos[lightboxIndex].caption}
-                fill
-                className="object-contain"
-                sizes="(max-width: 1200px) 100vw, 1200px"
-                priority
+                className="max-w-full max-h-full object-contain"
               />
             </div>
 
@@ -761,12 +752,14 @@ export default function OurWork() {
 
             {/* Video Player */}
             <div className="relative aspect-video w-full bg-black">
-              <video
-                src={activeVideo.videoUrl}
-                controls
-                autoPlay
-                className="w-full h-full object-cover"
-              />
+              {resolvedActiveVideoUrl && (
+                <video
+                  src={resolvedActiveVideoUrl}
+                  controls
+                  autoPlay
+                  className="w-full h-full object-cover"
+                />
+              )}
             </div>
 
             {/* Modal Footer */}

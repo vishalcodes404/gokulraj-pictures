@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { DEFAULT_SITE_DATA, getSiteData, subscribeStore, type SlideshowPhoto } from '@/src/lib/siteStore';
+import { ResolvedImg } from '@/src/components/ui/ResolvedMedia';
 
 export default function CinematicSlideshow() {
   const [slides, setSlides] = useState<SlideshowPhoto[]>(DEFAULT_SITE_DATA.slideshowPhotos);
@@ -93,7 +94,7 @@ export default function CinematicSlideshow() {
               key={`${slide.id}-${index}`}
               className="relative flex-shrink-0 w-[240px] sm:w-[280px] md:w-[320px] lg:w-[340px] h-[380px] sm:h-[440px] md:h-[500px] lg:h-[520px] rounded-xl sm:rounded-2xl overflow-hidden bg-black/5 shadow-md hover:shadow-xl transition-transform duration-500 hover:-translate-y-1.5 cursor-pointer"
             >
-              <img
+              <ResolvedImg
                 src={slide.src}
                 alt={slide.alt}
                 loading={index < 6 ? 'eager' : 'lazy'}

@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
 import {
   FaArrowRight,
   FaTimes,
@@ -15,6 +14,7 @@ import {
   subscribeStore,
   type StudioCategoryItem,
 } from '@/src/lib/siteStore';
+import { ResolvedImg } from '@/src/components/ui/ResolvedMedia';
 
 export type StudioCategory = StudioCategoryItem;
 
@@ -194,12 +194,10 @@ export default function StudioSpace() {
                     }
                     className="group relative rounded-xl sm:rounded-2xl overflow-hidden bg-black/5 border border-black/10 shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-1.5 cursor-pointer aspect-[3/4] sm:aspect-[4/3] flex items-center justify-center"
                   >
-                    <Image
+                    <ResolvedImg
                       src={pic.url}
                       alt={category.title}
-                      fill
-                      className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-                      sizes="(max-width: 640px) 50vw, (max-width: 1200px) 50vw, 33vw"
+                      className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                     />
 
                     {/* Subtle hover overlay */}
@@ -238,14 +236,11 @@ export default function StudioSpace() {
 
           {/* Picture Container */}
           <div className="relative w-full max-w-5xl h-[70vh] sm:h-[80vh] flex items-center justify-center my-auto">
-            <div className="relative w-full h-full">
-              <Image
+            <div className="relative w-full h-full flex items-center justify-center">
+              <ResolvedImg
                 src={activeLightboxImage.url}
                 alt={activeLightboxImage.categoryTitle}
-                fill
-                className="object-contain"
-                sizes="(max-width: 1200px) 100vw, 1200px"
-                priority
+                className="max-w-full max-h-full object-contain"
               />
             </div>
           </div>
